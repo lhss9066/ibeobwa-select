@@ -186,27 +186,6 @@
   }
   .badge.her { background: var(--pill-her); color: var(--pill-her-text); }
   .badge.him { background: var(--pill-him); color: var(--pill-him-text); }
-  .photo-tags {
-    position: absolute;
-    bottom: 8px;
-    left: 8px;
-    right: 44px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    pointer-events: none;
-  }
-  .photo-tag {
-    background: rgba(20, 19, 18, 0.72);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    color: #FAF8F5;
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 3px 7px;
-    border-radius: 6px;
-    letter-spacing: -0.01em;
-  }
   .fav-btn {
     position: absolute;
     bottom: 8px;
@@ -493,7 +472,6 @@
       tags: ['her', 'date', 'office'],
       badge: '남자가 골라준 여자룩',
       title: '크림 스쿱넥 니트 + 블랙 미니스커트 룩',
-      photoTags: ['#여리여리룩', '#데이트룩'],
       tagText: '#여리여리룩 #데이트룩 #글래머핏',
       desc: '"남친이 보자마자 제일 예쁘다고 고른 룩" — 핏 예쁜 크림 골지 니트에 블랙 미니스커트 조합',
       img: 'look-her.png',
@@ -511,7 +489,6 @@
       tags: ['him', 'date', 'office'],
       badge: '여자가 골라준 남자룩',
       title: '차콜 롱코트 + 오트밀 니트 남친룩',
-      photoTags: ['#꾸안꾸룩', '#남친룩'],
       tagText: '#꾸안꾸룩 #남친룩 #카페룩',
       desc: '"여친이 입혀준 실패 없는 겨울 정석" — 어깨 라인 사는 롱코트에 와이드 슬랙스',
       img: 'look-him.png',
@@ -520,6 +497,516 @@
         { slot: '상의', name: '오트밀 헤비 골지 크루넥 니트', url: '' },
         { slot: '하의', name: '투턱 와이드 차콜 슬랙스', url: '' },
         { slot: '신발', name: '미니멀 화이트 레더 스니커즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_3',
+      issue: 'LOOK #03',
+      cat: 'her',
+      tags: ['her', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '크림 케이블 니트 + 블랙 새틴 미디스커트',
+      tagText: '#데일리룩 #여리여리룩 #데이트룩',
+      desc: '"부드러운 니트에 사틴 한 끗" — 남친이 제일 좋아하는 단정한 여친룩',
+      img: 'look-03.png',
+      items: [
+        { slot: '아우터', name: '숏 무스탕 자켓 (추천 매치)', url: '' },
+        { slot: '상의', name: '크림 케이블 라운드넥 니트', url: '' },
+        { slot: '하의', name: '블랙 새틴 미디 스커트', url: '' },
+        { slot: '신발', name: '블랙 레더 앵클 부츠', url: '' }
+      ]
+    },
+    {
+      id: 'look_4',
+      issue: 'LOOK #04',
+      cat: 'her',
+      tags: ['her', 'office'],
+      badge: '남자가 골라준 여자룩',
+      title: '블랙 테일러드 셋업 + 화이트 셔츠',
+      tagText: '#오피스룩 #셋업룩 #출근룩',
+      desc: '"회의실에서 제일 믿음 가는 룩" — 각 잡힌 블랙 더블 셋업',
+      img: 'look-04.png',
+      items: [
+        { slot: '아우터', name: '블랙 더블브레스트 테일러드 자켓', url: '' },
+        { slot: '상의', name: '화이트 코튼 셔츠', url: '' },
+        { slot: '하의', name: '블랙 와이드 슬랙스', url: '' },
+        { slot: '신발', name: '블랙 포인티드 펌프스', url: '' }
+      ]
+    },
+    {
+      id: 'look_5',
+      issue: 'LOOK #05',
+      cat: 'her',
+      tags: ['her', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '플로럴 셔링 미디 원피스',
+      tagText: '#데이트룩 #하객룩 #로맨틱룩',
+      desc: '"봄날 약속엔 이 원피스" — 퍼프 소매 플로럴에 베이지 뮬',
+      img: 'look-05.png',
+      items: [
+        { slot: '아우터', name: '크림 숏 트위드 자켓 (추천 매치)', url: '' },
+        { slot: '원피스', name: '플로럴 셔링 퍼프 미디 원피스', url: '' },
+        { slot: '가방', name: '크림 레더 숄더백', url: '' },
+        { slot: '신발', name: '베이지 뮬 힐', url: '' }
+      ]
+    },
+    {
+      id: 'look_6',
+      issue: 'LOOK #06',
+      cat: 'her',
+      tags: ['her'],
+      badge: '남자가 골라준 여자룩',
+      title: '오버핏 맨투맨 + 와이드 데님 꾸안꾸',
+      tagText: '#꾸안꾸룩 #데일리룩 #캠퍼스룩',
+      desc: '"힘 빼고 제일 예쁜 날" — 오버핏 맨투맨에 와이드 데님',
+      img: 'look-06.png',
+      items: [
+        { slot: '아우터', name: '오버핏 후드 집업 (추천 매치)', url: '' },
+        { slot: '상의', name: '그레이 오버핏 맨투맨', url: '' },
+        { slot: '하의', name: '와이드 라이트 데님', url: '' },
+        { slot: '신발', name: '화이트 로우 스니커즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_7',
+      issue: 'LOOK #07',
+      cat: 'her',
+      tags: ['her', 'date', 'office'],
+      badge: '남자가 골라준 여자룩',
+      title: '베이지 홀가먼트 가디건 + 크림 슬랙스',
+      tagText: '#가디건룩 #데일리룩 #오피스룩',
+      desc: '"출근도 데이트도 이 한 벌" — 툭 걸친 베이지 롱 가디건',
+      img: 'look-07.png',
+      items: [
+        { slot: '아우터', name: '베이지 홀가먼트 롱 가디건', url: '' },
+        { slot: '상의', name: '화이트 골지 슬리브리스', url: '' },
+        { slot: '하의', name: '크림 와이드 슬랙스', url: '' },
+        { slot: '신발', name: '브라운 레더 로퍼', url: '' }
+      ]
+    },
+    {
+      id: 'look_8',
+      issue: 'LOOK #08',
+      cat: 'her',
+      tags: ['her', 'date', 'office'],
+      badge: '남자가 골라준 여자룩',
+      title: '캐멀 벨티드 롱코트 + 블랙 터틀넥',
+      tagText: '#겨울룩 #출근룩 #데이트룩',
+      desc: '"허리 라인 살리는 겨울 정석" — 캐멀 코트에 블랙 터틀넥',
+      img: 'look-08.png',
+      items: [
+        { slot: '아우터', name: '캐멀 벨티드 울 롱코트', url: '' },
+        { slot: '상의', name: '블랙 캐시미어 터틀넥', url: '' },
+        { slot: '하의', name: '블랙 스트레이트 슬랙스', url: '' },
+        { slot: '신발', name: '블랙 레더 미들 부츠', url: '' }
+      ]
+    },
+    {
+      id: 'look_9',
+      issue: 'LOOK #09',
+      cat: 'her',
+      tags: ['her', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '블랙 원숄더 새틴 원피스',
+      tagText: '#하객룩 #파티룩 #데이트룩',
+      desc: '"결혼식·파티 날엔 이거" — 어깨 라인 드러나는 원숄더',
+      img: 'look-09.png',
+      items: [
+        { slot: '아우터', name: '블랙 숏 크롭 자켓 (추천 매치)', url: '' },
+        { slot: '원피스', name: '블랙 원숄더 드레이프 원피스', url: '' },
+        { slot: '가방', name: '골드 클러치백', url: '' },
+        { slot: '신발', name: '블랙 스트랩 샌들힐', url: '' }
+      ]
+    },
+    {
+      id: 'look_10',
+      issue: 'LOOK #10',
+      cat: 'her',
+      tags: ['her', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '베이지 트렌치 + 화이트 니트',
+      tagText: '#꾸안꾸룩 #데일리룩 #데이트룩',
+      desc: '"산책 데이트엔 트렌치" — 화이트 니트에 데님 한 겹',
+      img: 'look-10.png',
+      items: [
+        { slot: '아우터', name: '베이지 더블 트렌치코트', url: '' },
+        { slot: '상의', name: '화이트 라운드 니트', url: '' },
+        { slot: '하의', name: '스트레이트 블루 데님', url: '' },
+        { slot: '신발', name: '화이트 레더 스니커즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_11',
+      issue: 'LOOK #11',
+      cat: 'her',
+      tags: ['her', 'date', 'office'],
+      badge: '남자가 골라준 여자룩',
+      title: '샴페인 니트 + 플리츠 롱스커트',
+      tagText: '#데이트룩 #오피스룩 #우아한룩',
+      desc: '"전시회 데이트에 딱" — 샴페인 니트에 플리츠 롱스커트',
+      img: 'look-11.png',
+      items: [
+        { slot: '아우터', name: '크림 더블 자켓 (추천 매치)', url: '' },
+        { slot: '상의', name: '샴페인 실크 니트', url: '' },
+        { slot: '하의', name: '베이지 플리츠 롱스커트', url: '' },
+        { slot: '신발', name: '블랙 삭스 부츠', url: '' }
+      ]
+    },
+    {
+      id: 'look_12',
+      issue: 'LOOK #12',
+      cat: 'her',
+      tags: ['her', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '블랙 크롭 무스탕 + 하이웨스트 데님',
+      tagText: '#겨울룩 #데이트룩 #시크룩',
+      desc: '"밤 데이트는 시크하게" — 크롭 무스탕에 하이웨스트 데님',
+      img: 'look-12.png',
+      items: [
+        { slot: '아우터', name: '블랙 크롭 무스탕 자켓', url: '' },
+        { slot: '상의', name: '블랙 슬림 니트', url: '' },
+        { slot: '하의', name: '하이웨스트 다크 데님', url: '' },
+        { slot: '신발', name: '블랙 앵클 부츠', url: '' }
+      ]
+    },
+    {
+      id: 'look_13',
+      issue: 'LOOK #13',
+      cat: 'her',
+      tags: ['her', 'office'],
+      badge: '남자가 골라준 여자룩',
+      title: '그레이 오버핏 블레이저 + 슬랙스',
+      tagText: '#오피스룩 #꾸안꾸룩 #출근룩',
+      desc: '"힘 빼도 각 나오는 출근룩" — 그레이 블레이저에 화이트 티',
+      img: 'look-13.png',
+      items: [
+        { slot: '아우터', name: '그레이 오버핏 블레이저', url: '' },
+        { slot: '상의', name: '화이트 코튼 티셔츠', url: '' },
+        { slot: '하의', name: '블랙 테이퍼드 슬랙스', url: '' },
+        { slot: '신발', name: '블랙 레더 로퍼', url: '' }
+      ]
+    },
+    {
+      id: 'look_14',
+      issue: 'LOOK #14',
+      cat: 'her',
+      tags: ['her'],
+      badge: '남자가 골라준 여자룩',
+      title: '아이보리 숏패딩 + 그레이 니트',
+      tagText: '#겨울룩 #데일리룩 #패딩룩',
+      desc: '"한파에도 안 부해 보이는 패딩" — 아이보리 숏패딩',
+      img: 'look-14.png',
+      items: [
+        { slot: '아우터', name: '아이보리 숏 구스 패딩', url: '' },
+        { slot: '상의', name: '그레이 라운드 니트', url: '' },
+        { slot: '하의', name: '스트레이트 블루 데님', url: '' },
+        { slot: '신발', name: '화이트 청키 스니커즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_15',
+      issue: 'LOOK #15',
+      cat: 'her',
+      tags: ['her', 'office'],
+      badge: '남자가 골라준 여자룩',
+      title: '시스루 블라우스 + 블랙 와이드 슬랙스',
+      tagText: '#오피스룩 #출근룩 #시스루룩',
+      desc: '"은근히 분위기 있는 오피스룩" — 시스루 블라우스 한 장',
+      img: 'look-15.png',
+      items: [
+        { slot: '아우터', name: '블랙 숏 트위드 자켓 (추천 매치)', url: '' },
+        { slot: '상의', name: '시스루 시폰 블라우스', url: '' },
+        { slot: '하의', name: '블랙 와이드 슬랙스', url: '' },
+        { slot: '신발', name: '블랙 포인티드 힐', url: '' }
+      ]
+    },
+    {
+      id: 'look_16',
+      issue: 'LOOK #16',
+      cat: 'her',
+      tags: ['her', 'date', 'office'],
+      badge: '남자가 골라준 여자룩',
+      title: '오트밀 니트 원피스 + 캐멀 코트',
+      tagText: '#데이트룩 #겨울룩 #니트원피스룩',
+      desc: '"카페에서 제일 따뜻해 보이는 룩" — 니트 원피스에 코트',
+      img: 'look-16.png',
+      items: [
+        { slot: '아우터', name: '캐멀 핸드메이드 코트', url: '' },
+        { slot: '원피스', name: '오트밀 골지 니트 원피스', url: '' },
+        { slot: '가방', name: '브라운 레더 숄더백', url: '' },
+        { slot: '신발', name: '브라운 앵클 부츠', url: '' }
+      ]
+    },
+    {
+      id: 'look_17',
+      issue: 'LOOK #17',
+      cat: 'her',
+      tags: ['her', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '레더 라이더 자켓 + 새틴 슬립 원피스',
+      tagText: '#데이트룩 #시크룩 #레더룩',
+      desc: '"걸크러시 무드 밤 데이트룩" — 레더에 새틴 슬립 원피스',
+      img: 'look-17.png',
+      items: [
+        { slot: '아우터', name: '블랙 크롭 레더 라이더 자켓', url: '' },
+        { slot: '원피스', name: '블랙 새틴 슬립 원피스', url: '' },
+        { slot: '액세서리', name: '실버 링 이어링', url: '' },
+        { slot: '신발', name: '블랙 앵클 부츠', url: '' }
+      ]
+    },
+    {
+      id: 'look_18',
+      issue: 'LOOK #18',
+      cat: 'him',
+      tags: ['him', 'office'],
+      badge: '여자가 골라준 남자룩',
+      title: '네이비 싱글 수트 + 화이트 셔츠',
+      tagText: '#오피스룩 #수트룩 #출근룩',
+      desc: '"중요한 날 여친이 밀어주는 정장" — 네이비에 화이트 셔츠',
+      img: 'look-18.png',
+      items: [
+        { slot: '아우터', name: '네이비 싱글 브레스트 수트 자켓', url: '' },
+        { slot: '상의', name: '화이트 옥스퍼드 셔츠', url: '' },
+        { slot: '하의', name: '네이비 스트레이트 수트 팬츠', url: '' },
+        { slot: '신발', name: '블랙 레더 더비 슈즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_19',
+      issue: 'LOOK #19',
+      cat: 'him',
+      tags: ['him', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '크림 케이블 니트 + 브라운 슬랙스',
+      tagText: '#데이트룩 #남친룩 #꾸안꾸룩',
+      desc: '"카페 데이트엔 크림 니트" — 브라운 슬랙스로 따뜻하게',
+      img: 'look-19.png',
+      items: [
+        { slot: '아우터', name: '카멜 숏 자켓 (추천 매치)', url: '' },
+        { slot: '상의', name: '크림 케이블 크루넥 니트', url: '' },
+        { slot: '하의', name: '브라운 와이드 슬랙스', url: '' },
+        { slot: '신발', name: '화이트 레더 스니커즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_20',
+      issue: 'LOOK #20',
+      cat: 'him',
+      tags: ['him'],
+      badge: '여자가 골라준 남자룩',
+      title: '오버핏 후드 + 라이트 데님',
+      tagText: '#꾸안꾸룩 #데일리룩 #캠퍼스룩',
+      desc: '"주말엔 이 정도가 딱" — 후드에 와이드 데님',
+      img: 'look-20.png',
+      items: [
+        { slot: '아우터', name: '그레이 오버핏 후드', url: '' },
+        { slot: '상의', name: '화이트 코튼 티셔츠', url: '' },
+        { slot: '하의', name: '와이드 라이트 데님', url: '' },
+        { slot: '신발', name: '화이트 로우 스니커즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_21',
+      issue: 'LOOK #21',
+      cat: 'him',
+      tags: ['him', 'date', 'office'],
+      badge: '여자가 골라준 남자룩',
+      title: '캐멀 발마칸 코트 + 블랙 터틀넥',
+      tagText: '#겨울룩 #출근룩 #남친룩',
+      desc: '"어깨 라인 사는 겨울 코트" — 발마칸에 터틀넥 한 장',
+      img: 'look-21.png',
+      items: [
+        { slot: '아우터', name: '캐멀 발마칸 코트', url: '' },
+        { slot: '상의', name: '블랙 캐시미어 터틀넥', url: '' },
+        { slot: '하의', name: '블랙 와이드 슬랙스', url: '' },
+        { slot: '신발', name: '블랙 레더 더비 슈즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_22',
+      issue: 'LOOK #22',
+      cat: 'him',
+      tags: ['him', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '블랙 레더 라이더 + 화이트 티',
+      tagText: '#시크룩 #데이트룩 #레더룩',
+      desc: '"밤 거리에서 빛나는 룩" — 레더에 화이트 티 한 장',
+      img: 'look-22.png',
+      items: [
+        { slot: '아우터', name: '블랙 레더 라이더 자켓', url: '' },
+        { slot: '상의', name: '화이트 헤비 코튼 티', url: '' },
+        { slot: '하의', name: '블랙 슬림 데님', url: '' },
+        { slot: '신발', name: '블랙 첼시 부츠', url: '' }
+      ]
+    },
+    {
+      id: 'look_23',
+      issue: 'LOOK #23',
+      cat: 'him',
+      tags: ['him', 'office'],
+      badge: '여자가 골라준 남자룩',
+      title: '그레이 체크 수트 + 블랙 니트',
+      tagText: '#오피스룩 #수트룩 #출근룩',
+      desc: '"넥타이 없이도 단정한 수트" — 체크에 블랙 니트',
+      img: 'look-23.png',
+      items: [
+        { slot: '아우터', name: '그레이 체크 울 수트 자켓', url: '' },
+        { slot: '상의', name: '블랙 파인 니트', url: '' },
+        { slot: '하의', name: '그레이 체크 수트 팬츠', url: '' },
+        { slot: '신발', name: '블랙 레더 더비 슈즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_24',
+      issue: 'LOOK #24',
+      cat: 'him',
+      tags: ['him', 'date', 'office'],
+      badge: '여자가 골라준 남자룩',
+      title: '화이트 셔츠 + 블랙 슬랙스 클린룩',
+      tagText: '#오피스룩 #클린룩 #출근룩',
+      desc: '"군더더기 없는 남친 클린룩" — 화이트 셔츠 하나로 완성',
+      img: 'look-24.png',
+      items: [
+        { slot: '아우터', name: '네이비 블레이저 (추천 매치)', url: '' },
+        { slot: '상의', name: '화이트 코튼 셔츠', url: '' },
+        { slot: '하의', name: '블랙 테이퍼드 슬랙스', url: '' },
+        { slot: '신발', name: '블랙 레더 로퍼', url: '' }
+      ]
+    },
+    {
+      id: 'look_25',
+      issue: 'LOOK #25',
+      cat: 'him',
+      tags: ['him', 'office'],
+      badge: '여자가 골라준 남자룩',
+      title: '차콜 블레이저 + 그레이 니트',
+      tagText: '#오피스룩 #꾸안꾸룩 #출근룩',
+      desc: '"스니커즈 신어도 각 잡히는 출근룩" — 차콜 블레이저',
+      img: 'look-25.png',
+      items: [
+        { slot: '아우터', name: '차콜 싱글 블레이저', url: '' },
+        { slot: '상의', name: '그레이 크루넥 니트', url: '' },
+        { slot: '하의', name: '차콜 와이드 슬랙스', url: '' },
+        { slot: '신발', name: '화이트 레더 스니커즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_26',
+      issue: 'LOOK #26',
+      cat: 'him',
+      tags: ['him'],
+      badge: '여자가 골라준 남자룩',
+      title: '다크그린 파카 + 그레이 니트',
+      tagText: '#겨울룩 #데일리룩 #패딩룩',
+      desc: '"한파 출근도 따뜻하게" — 다크그린 파카에 니트',
+      img: 'look-26.png',
+      items: [
+        { slot: '아우터', name: '다크그린 후드 파카', url: '' },
+        { slot: '상의', name: '그레이 멜란지 니트', url: '' },
+        { slot: '하의', name: '블랙 테이퍼드 슬랙스', url: '' },
+        { slot: '신발', name: '블랙 트레일 스니커즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_27',
+      issue: 'LOOK #27',
+      cat: 'him',
+      tags: ['him', 'date', 'office'],
+      badge: '여자가 골라준 남자룩',
+      title: '오트밀 니트 베스트 + 셔츠',
+      tagText: '#오피스룩 #남친룩 #데이트룩',
+      desc: '"서점 데이트에 어울리는 룩" — 니트 베스트에 셔츠 레이어드',
+      img: 'look-27.png',
+      items: [
+        { slot: '아우터', name: '브라운 체크 자켓 (추천 매치)', url: '' },
+        { slot: '상의', name: '오트밀 브이넥 니트 베스트 + 셔츠', url: '' },
+        { slot: '하의', name: '크림 와이드 슬랙스', url: '' },
+        { slot: '신발', name: '브라운 스웨이드 로퍼', url: '' }
+      ]
+    },
+    {
+      id: 'look_28',
+      issue: 'LOOK #28',
+      cat: 'him',
+      tags: ['him', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '브라운 체크 트위드 자켓 + 크림 슬랙스',
+      tagText: '#데이트룩 #하객룩 #가을룩',
+      desc: '"약속 있는 날의 남자" — 트위드 자켓에 크림 슬랙스',
+      img: 'look-28.png',
+      items: [
+        { slot: '아우터', name: '브라운 체크 트위드 자켓', url: '' },
+        { slot: '상의', name: '크림 캐시미어 터틀넥', url: '' },
+        { slot: '하의', name: '크림 스트레이트 슬랙스', url: '' },
+        { slot: '신발', name: '브라운 스웨이드 로퍼', url: '' }
+      ]
+    },
+    {
+      id: 'look_29',
+      issue: 'LOOK #29',
+      cat: 'him',
+      tags: ['him', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '블루 스트라이프 셔츠 + 크림 슬랙스',
+      tagText: '#데일리룩 #데이트룩 #꾸안꾸룩',
+      desc: '"한강 산책 데이트룩" — 스트라이프 셔츠에 크림 슬랙스',
+      img: 'look-29.png',
+      items: [
+        { slot: '아우터', name: '네이비 가디건 (추천 매치)', url: '' },
+        { slot: '상의', name: '블루 스트라이프 셔츠', url: '' },
+        { slot: '하의', name: '크림 스트레이트 슬랙스', url: '' },
+        { slot: '신발', name: '화이트 레더 스니커즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_30',
+      issue: 'LOOK #30',
+      cat: 'him',
+      tags: ['him'],
+      badge: '여자가 골라준 남자룩',
+      title: '네이비 가디건 + 화이트 티 데일리',
+      tagText: '#꾸안꾸룩 #데일리룩 #카페룩',
+      desc: '"주말 카페룩은 가디건" — 네이비 가디건에 데님',
+      img: 'look-30.png',
+      items: [
+        { slot: '아우터', name: '네이비 골지 가디건', url: '' },
+        { slot: '상의', name: '화이트 코튼 티셔츠', url: '' },
+        { slot: '하의', name: '스트레이트 블루 데님', url: '' },
+        { slot: '신발', name: '브라운 레더 스니커즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_31',
+      issue: 'LOOK #31',
+      cat: 'him',
+      tags: ['him', 'date', 'office'],
+      badge: '여자가 골라준 남자룩',
+      title: '블랙 터틀넥 + 블랙 코트 올블랙',
+      tagText: '#출근룩 #겨울룩 #올블랙룩',
+      desc: '"퇴근 후 약속까지 커버" — 올블랙에 그레이 슬랙스 한 끗',
+      img: 'look-31.png',
+      items: [
+        { slot: '아우터', name: '블랙 울 싱글 코트', url: '' },
+        { slot: '상의', name: '블랙 터틀넥 니트', url: '' },
+        { slot: '하의', name: '그레이 와이드 슬랙스', url: '' },
+        { slot: '신발', name: '블랙 레더 더비 슈즈', url: '' }
+      ]
+    },
+    {
+      id: 'look_32',
+      issue: 'LOOK #32',
+      cat: 'him',
+      tags: ['him', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '아이보리 케이블 니트 + 다크 데님',
+      tagText: '#겨울룩 #남친룩 #데이트룩',
+      desc: '"첫눈 오는 날의 남친룩" — 아이보리 니트에 다크 데님',
+      img: 'look-32.png',
+      items: [
+        { slot: '아우터', name: '카멜 숏 코트 (추천 매치)', url: '' },
+        { slot: '상의', name: '아이보리 케이블 니트', url: '' },
+        { slot: '하의', name: '다크 인디고 스트레이트 데님', url: '' },
+        { slot: '신발', name: '브라운 스웨이드 첼시 부츠', url: '' }
       ]
     }
   ];
@@ -549,12 +1036,10 @@
       const card = document.createElement('article');
       card.className = 'card';
       const liked = isLiked(look.id);
-      const tagsHtml = (look.photoTags || []).map(t => `<span class="photo-tag">${t}</span>`).join('');
       card.innerHTML = `
         <div class="card-media">
           <img src="${look.img}" alt="${look.title}">
           <span class="badge ${look.cat}">${look.badge}</span>
-          <div class="photo-tags">${tagsHtml}</div>
           <button class="fav-btn ${liked ? 'liked' : ''}" aria-label="찜하기">${liked ? '♥' : '♡'}</button>
         </div>
         <div class="card-meta">
