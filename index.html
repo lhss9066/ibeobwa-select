@@ -186,6 +186,27 @@
   }
   .badge.her { background: var(--pill-her); color: var(--pill-her-text); }
   .badge.him { background: var(--pill-him); color: var(--pill-him-text); }
+  .photo-tags {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    pointer-events: none;
+  }
+  .photo-tag {
+    background: rgba(20, 19, 18, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #FAF8F5;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 6px;
+    letter-spacing: -0.01em;
+  }
   .fav-btn {
     position: absolute;
     bottom: 8px;
@@ -472,7 +493,8 @@
       tags: ['her', 'date', 'office'],
       badge: '남자가 골라준 여자룩',
       title: '크림 스쿱넥 니트 + 블랙 미니스커트 룩',
-      tagText: '#여리여리 #데이트룩 #글래머핏',
+      photoTags: ['#여리여리룩', '#데이트룩'],
+      tagText: '#여리여리룩 #데이트룩 #글래머핏',
       desc: '"남친이 보자마자 제일 예쁘다고 고른 룩" — 핏 예쁜 크림 골지 니트에 블랙 미니스커트 조합',
       img: 'look-her.png',
       items: [
@@ -489,7 +511,8 @@
       tags: ['him', 'date', 'office'],
       badge: '여자가 골라준 남자룩',
       title: '차콜 롱코트 + 오트밀 니트 남친룩',
-      tagText: '#꾸안꾸 #남친룩 #카페룩',
+      photoTags: ['#꾸안꾸룩', '#남친룩'],
+      tagText: '#꾸안꾸룩 #남친룩 #카페룩',
       desc: '"여친이 입혀준 실패 없는 겨울 정석" — 어깨 라인 사는 롱코트에 와이드 슬랙스',
       img: 'look-him.png',
       items: [
@@ -526,10 +549,12 @@
       const card = document.createElement('article');
       card.className = 'card';
       const liked = isLiked(look.id);
+      const tagsHtml = (look.photoTags || []).map(t => `<span class="photo-tag">${t}</span>`).join('');
       card.innerHTML = `
         <div class="card-media">
           <img src="${look.img}" alt="${look.title}">
           <span class="badge ${look.cat}">${look.badge}</span>
+          <div class="photo-tags">${tagsHtml}</div>
           <button class="fav-btn ${liked ? 'liked' : ''}" aria-label="찜하기">${liked ? '♥' : '♡'}</button>
         </div>
         <div class="card-meta">
