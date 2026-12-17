@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>입어봐 셀렉트</title>
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2EFE9;
+    --text: #1A1918;
+    --text-sub: #6E6862;
+    --border: #E8E2D9;
+    --accent: #1E1D1C;
+    --accent-text: #FAF8F5;
+    --pill-her: #F5E6DC;
+    --pill-her-text: #7A3E24;
+    --pill-him: #E2E8EE;
+    --pill-him-text: #274159;
+    --heart: #E04B4B;
+    --shadow: 0 2px 10px rgba(26, 25, 24, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121211;
+      --surface: #1C1B1A;
+      --surface-muted: #262422;
+      --text: #F2EFE9;
+      --text-sub: #A39E96;
+      --border: #2E2C29;
+      --accent: #EAE5DC;
+      --accent-text: #121211;
+      --pill-her: #3A2720;
+      --pill-her-text: #F0B69C;
+      --pill-him: #202C38;
+      --pill-him-text: #A5C4E0;
+      --heart: #F26464;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .brand-text {
+    min-width: 0;
+  }
+  .brand-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .handle {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-sub);
+  }
+  .brand-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .count-pill {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    color: var(--text-sub);
+  }
+  .tabs {
+    display: flex;
+    gap: 7px;
+    margin: 14px 0 12px;
+    overflow-x: auto;
+    min-width: 0;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: transform 0.12s ease;
+  }
+  .card:active { transform: scale(0.985); }
+  .card.hidden { display: none; }
+  .card-media {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: var(--surface-muted);
+    overflow: hidden;
+  }
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .badge.her { background: var(--pill-her); color: var(--pill-her-text); }
+  .badge.him { background: var(--pill-him); color: var(--pill-him-text); }
+  .fav-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.9);
+    color: #666;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) {
+    .fav-btn { background: rgba(28, 27, 26, 0.88); color: #CCC; }
+  }
+  .fav-btn.liked { color: var(--heart); }
+  .card-meta {
+    padding: 10px 11px 12px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-tag {
+    margin: 4px 0 0;
+    font-size: 11.5px;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Detail View (1번 매거진 룩북 상세) */
+  .detail-view { display: none; }
+  .detail-view.open { display: block; }
+  .list-view.hidden { display: none; }
+
+  .detail-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .back-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .issue-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-sub);
+    letter-spacing: 0.04em;
+  }
+  .detail-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 720px) {
+    .detail-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .hero-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .hero-media {
+    aspect-ratio: 3 / 4;
+    background: var(--surface-muted);
+  }
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-caption {
+    padding: 14px 16px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .hero-desc {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.45;
+  }
+  .items-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .items-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .items-head h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--text-sub);
+  }
+  .items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    background: var(--surface-muted);
+    border-radius: 12px;
+    min-width: 0;
+  }
+  .item-info { min-width: 0; }
+  .item-slot {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+  .item-name {
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .buy-pill {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .buy-pill.pending {
+    background: var(--surface);
+    color: var(--text-sub);
+    border: 1px solid var(--border);
+  }
+  .buy-pill.ready {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+  .prompt-bar {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .prompt-btn {
+    flex: 1;
+    min-width: 180px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 14px;
+    border-radius: 13px;
+    background: var(--accent);
+    color: var(--accent-text);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .prompt-btn.secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .footer {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--text-sub);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="listView" class="list-view">
+    <header class="topbar">
+      <div class="brand">
+        <img class="avatar" src="avatar.png" alt="이거입어봐">
+        <div class="brand-text">
+          <h1 class="brand-title">입어봐 셀렉트 <span class="handle">@igeo_ibeobwa</span></h1>
+          <p class="brand-sub">여자가 골라주는 남자 코디 · 남자가 골라주는 여자 코디</p>
+        </div>
+      </div>
+      <span class="count-pill" id="lookCount">2 LOOKS</span>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-filter="all">전체</button>
+      <button class="tab" data-filter="her">남자가 골라준 여자룩</button>
+      <button class="tab" data-filter="him">여자가 골라준 남자룩</button>
+      <button class="tab" data-filter="date">데이트룩</button>
+      <button class="tab" data-filter="office">출근룩</button>
+    </div>
+
+    <main class="grid" id="lookGrid"></main>
+  </section>
+
+  <section id="detailView" class="detail-view">
+    <div class="detail-nav">
+      <button class="back-btn" id="backBtn">← 전체 코디</button>
+      <span class="issue-label" id="detailIssue">LOOK #01</span>
+    </div>
+
+    <div class="detail-layout">
+      <div class="hero-card">
+        <div class="hero-media">
+          <img id="detailImg" src="" alt="">
+          <span class="badge" id="detailBadge"></span>
+          <button class="fav-btn" id="detailFav" aria-label="찜하기">♡</button>
+        </div>
+        <div class="hero-caption">
+          <h2 class="hero-title" id="detailTitle"></h2>
+          <p class="hero-desc" id="detailDesc"></p>
+        </div>
+      </div>
+
+      <div class="items-panel">
+        <div class="items-head">
+          <h3>ITEMS IN THIS LOOK</h3>
+          <span class="count-pill">4 PIECES</span>
+        </div>
+        <div class="items-list" id="detailItems"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.<br>
+    매일 08:30 · 20:15 업데이트 · @igeo_ibeobwa
+  </footer>
+</div>
+
+<script>
+  const LOOKS = [
+    {
+      id: 'look_1',
+      issue: 'LOOK #01',
+      cat: 'her',
+      tags: ['her', 'date', 'office'],
+      badge: '남자가 골라준 여자룩',
+      title: '크림 스쿱넥 니트 + 블랙 미니스커트 룩',
+      tagText: '#여리여리 #데이트룩 #글래머핏',
+      desc: '"남친이 보자마자 제일 예쁘다고 고른 룩" — 핏 예쁜 크림 골지 니트에 블랙 미니스커트 조합',
+      img: 'look-her.png',
+      items: [
+        { slot: '아우터', name: '미니멀 하프 울 코트 (추천 매치)', url: '' },
+        { slot: '상의', name: '크림 골지 스쿱넥 슬림 니트', url: '' },
+        { slot: '하의', name: '하이웨스트 블랙 H라인 미니스커트', url: '' },
+        { slot: '신발', name: '슬림 미들힐 블랙 롱부츠', url: '' }
+      ]
+    },
+    {
+      id: 'look_2',
+      issue: 'LOOK #02',
+      cat: 'him',
+      tags: ['him', 'date', 'office'],
+      badge: '여자가 골라준 남자룩',
+      title: '차콜 롱코트 + 오트밀 니트 남친룩',
+      tagText: '#꾸안꾸 #남친룩 #카페룩',
+      desc: '"여친이 입혀준 실패 없는 겨울 정석" — 어깨 라인 사는 롱코트에 와이드 슬랙스',
+      img: 'look-him.png',
+      items: [
+        { slot: '아우터', name: '차콜 헤비 울 싱글 롱코트', url: '' },
+        { slot: '상의', name: '오트밀 헤비 골지 크루넥 니트', url: '' },
+        { slot: '하의', name: '투턱 와이드 차콜 슬랙스', url: '' },
+        { slot: '신발', name: '미니멀 화이트 레더 스니커즈', url: '' }
+      ]
+    }
+  ];
+
+  const listView = document.getElementById('listView');
+  const detailView = document.getElementById('detailView');
+  const lookGrid = document.getElementById('lookGrid');
+  const lookCount = document.getElementById('lookCount');
+  let activeFilter = 'all';
+  let currentLookId = null;
+
+  function isLiked(id) {
+    return localStorage.getItem('fav_' + id) === '1';
+  }
+  function toggleLike(id) {
+    const next = !isLiked(id);
+    localStorage.setItem('fav_' + id, next ? '1' : '0');
+    return next;
+  }
+
+  function renderGrid() {
+    lookGrid.innerHTML = '';
+    const filtered = LOOKS.filter(l => activeFilter === 'all' || l.tags.includes(activeFilter));
+    lookCount.textContent = filtered.length + ' LOOKS';
+
+    filtered.forEach(look => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      const liked = isLiked(look.id);
+      card.innerHTML = `
+        <div class="card-media">
+          <img src="${look.img}" alt="${look.title}">
+          <span class="badge ${look.cat}">${look.badge}</span>
+          <button class="fav-btn ${liked ? 'liked' : ''}" aria-label="찜하기">${liked ? '♥' : '♡'}</button>
+        </div>
+        <div class="card-meta">
+          <h2 class="card-title">${look.title}</h2>
+          <p class="card-tag">${look.tagText}</p>
+        </div>
+      `;
+      const favBtn = card.querySelector('.fav-btn');
+      favBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = toggleLike(look.id);
+        favBtn.classList.toggle('liked', next);
+        favBtn.textContent = next ? '♥' : '♡';
+      });
+      card.addEventListener('click', () => openDetail(look.id));
+      lookGrid.appendChild(card);
+    });
+  }
+
+  function openDetail(id) {
+    const look = LOOKS.find(l => l.id === id);
+    if (!look) return;
+    currentLookId = id;
+    document.getElementById('detailIssue').textContent = look.issue;
+    document.getElementById('detailImg').src = look.img;
+    document.getElementById('detailImg').alt = look.title;
+    const badge = document.getElementById('detailBadge');
+    badge.className = 'badge ' + look.cat;
+    badge.textContent = look.badge;
+    document.getElementById('detailTitle').textContent = look.title;
+    document.getElementById('detailDesc').textContent = look.desc;
+
+    const favBtn = document.getElementById('detailFav');
+    const liked = isLiked(look.id);
+    favBtn.classList.toggle('liked', liked);
+    favBtn.textContent = liked ? '♥' : '♡';
+
+    const itemsEl = document.getElementById('detailItems');
+    itemsEl.innerHTML = '';
+    look.items.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      const linkHtml = item.url
+        ? `<a class="buy-pill ready" href="${item.url}">보러가기</a>`
+        : `<span class="buy-pill pending">링크 연결 대기</span>`;
+      row.innerHTML = `
+        <div class="item-info">
+          <div class="item-slot">${item.slot}</div>
+          <div class="item-name">${item.name}</div>
+        </div>
+        ${linkHtml}
+      `;
+      itemsEl.appendChild(row);
+    });
+
+    listView.classList.add('hidden');
+    detailView.classList.add('open');
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById('detailFav').addEventListener('click', () => {
+    if (!currentLookId) return;
+    const next = toggleLike(currentLookId);
+    const favBtn = document.getElementById('detailFav');
+    favBtn.classList.toggle('liked', next);
+    favBtn.textContent = next ? '♥' : '♡';
+  });
+
+  document.getElementById('backBtn').addEventListener('click', () => {
+    detailView.classList.remove('open');
+    listView.classList.remove('hidden');
+    renderGrid();
+  });
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      activeFilter = tab.dataset.filter;
+      renderGrid();
+    });
+  });
+
+  renderGrid();
+</script>
+</body>
+</html>
