@@ -2102,10 +2102,15 @@
     });
   }
 
-  function openDetail(id) {
+  function openDetail(id, fromPop) {
     const look = LOOKS.find(l => l.id === id);
     if (!look) return;
     currentLookId = id;
+    if (!fromPop && !(history.state && history.state.lookId === id)) {
+      const num = parseInt(String(id).replace(/[^0-9]/g, ''), 10);
+      const padded = Number.isFinite(num) ? String(num).padStart(2, '0') : '';
+      history.pushState({ lookId: id }, '', padded ? '?look=' + padded : location.pathname);
+    }
     document.getElementById('detailIssue').textContent = look.issue;
     const dimg = document.getElementById('detailImg');
     dimg.src = look.img;
@@ -2155,10 +2160,19 @@
     favBtn.textContent = next ? '♥' : '♡';
   });
 
-  document.getElementById('backBtn').addEventListener('click', () => {
+  function closeDetail(fromPop) {
     detailView.classList.remove('open');
     listView.classList.remove('hidden');
+    currentLookId = null;
     renderGrid();
+    if (!fromPop && history.state && history.state.lookId) history.back();
+  }
+
+  document.getElementById('backBtn').addEventListener('click', () => closeDetail(false));
+
+  window.addEventListener('popstate', (e) => {
+    if (e.state && e.state.lookId) openDetail(e.state.lookId, true);
+    else closeDetail(true);
   });
 
   document.querySelectorAll('.tab').forEach(tab => {
@@ -2178,7 +2192,10 @@
     const num = parseInt(raw, 10);
     if (!Number.isFinite(num)) return;
     const id = 'look_' + num;
-    if (LOOKS.some(l => l.id === id)) openDetail(id);
+    if (LOOKS.some(l => l.id === id)) {
+      history.replaceState({ grid: true }, '', location.pathname);
+      openDetail(id);
+    }
   })();
 </script>
 </body>
