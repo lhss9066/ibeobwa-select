@@ -515,7 +515,280 @@
 </div>
 
 <script>
-  const LOOKS = [];
+  const LOOKS = [
+    {
+      id: 'look_1',
+      issue: 'LOOK #01',
+      cat: 'him',
+      tags: ['him', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '카키 패딩 + 그레이 후드 조거룩',
+      tagText: '#패딩룩 #꾸안꾸룩 #데일리룩',
+      desc: '"여친이 편하게 입으라고 골라준" — 카키 블루종 패딩에 그레이 후드·조거팬츠로 맞춘 가벼운 겨울룩',
+      img: 'look-01.jpg',
+      items: [
+        { slot: '아우터', name: '카키 블루종 패딩 점퍼', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9783020800&itemId=29288924306&vendorItemId=96205207078&traceid=V0-153-0aaa51aebb285ec8&requestid=20261219053552323041682865&token=31850C%7CMIXED&pt=0&slot=9', price: 39890 },
+        { slot: '상의', name: '그레이 오버핏 후드', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9657147868&itemId=28867402942&vendorItemId=96499553642&traceid=V0-153-c074b8556385e5cb&requestid=20261218053334328109525638&token=31850C%7CMIXED&pt=0&slot=6', price: 46900 },
+        { slot: '하의', name: '그레이 조거 스웨트팬츠', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9640641276&itemId=28805598905&vendorItemId=94940238506&traceid=V0-153-1dfdb132883695d3&clickBeacon=a2863400-fb22-11f1-a3b7-67a7889d93e4%7E3&requestid=20261219053559803221564323&token=31850C%7CMIXED&pt=1&slot=5', price: 28800 },
+        { slot: '신발', name: '화이트 청키 스니커즈', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=7174761603&itemId=18083220634&vendorItemId=88256939648&traceid=V0-153-1fd1aac91cc955c5&clickBeacon=f8a0a660-fa58-11f1-84aa-caf2b66ff3eb%7E3&requestid=20261218053225942292289002&token=31850C%7CMIXED&pt=1&slot=1', price: 38000 }
+      ]
+    },
+    {
+      id: 'look_2',
+      issue: 'LOOK #02',
+      cat: 'him',
+      tags: ['him', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '블랙 블루종 + 와이드 슬랙스 올블랙룩',
+      tagText: '#올블랙룩 #미니멀룩 #데이트룩',
+      desc: '"실루엣으로 승부하는 올블랙" — 짧은 블루종에 투턱 와이드 슬랙스로 다리 길어 보이는 핏',
+      img: 'look-02.jpg',
+      items: [
+        { slot: '아우터', name: '블랙 스트링 블루종 자켓', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8996235726&itemId=26358020550&vendorItemId=93334882645&traceid=V0-153-bcd4a5e468217562&clickBeacon=a6fe75b0-fb22-11f1-9412-8c84b0d621a8%7E3&requestid=20261219053607369035755981&token=31850C%7CMIXED&pt=1&slot=4', price: 22900 },
+        { slot: '상의', name: '블랙 라운드넥 니트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9740424264&itemId=29153465426&vendorItemId=96076109999&traceid=V0-153-e0c8ea260e10af49&clickBeacon=ab8620b0-fb22-11f1-9f35-e529e7034063%7E3&requestid=20261219053614946283191382&token=31850C%7CMIXED&pt=1&slot=1', price: 22900 },
+        { slot: '하의', name: '블랙 투턱 와이드 슬랙스', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=7368112277&itemId=18999740468&vendorItemId=95058169039&traceid=V0-153-04ddc3e8a9e48473&clickBeacon=250e17f0-fa59-11f1-b29d-686130a14010%7E3&requestid=20261218053340475056344255&token=31850C%7CMIXED&pt=1&slot=1', price: 26900 },
+        { slot: '신발', name: '블랙 레더 더비 슈즈', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8295883997&itemId=23950917253&vendorItemId=96463823467&traceid=V0-153-3d40f1beb393542d&requestid=20261218053329259103864807&token=31850C%7CGM&pt=0&slot=1', price: 44290 }
+      ]
+    },
+    {
+      id: 'look_3',
+      issue: 'LOOK #03',
+      cat: 'him',
+      tags: ['him', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '브라운 무스탕 + 다크 데님룩',
+      tagText: '#무스탕룩 #남친룩 #데이트룩',
+      desc: '"겨울에 제일 많이 입는 무스탕" — 크림 양털 카라 브라운 자켓에 다크 워싱 데님',
+      img: 'look-03.jpg',
+      items: [
+        { slot: '아우터', name: '브라운 무스탕 양털 자켓', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9253186648&itemId=27370472013&vendorItemId=94336436860&traceid=V0-153-a6c2a7eb6b81e996&requestid=20261219053622553083814445&token=31850C%7CMIXED&pt=0&slot=1', price: 80100 },
+        { slot: '상의', name: '크림 골지 니트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9658771442&itemId=28873309804&vendorItemId=95806557027&traceid=V0-153-c620419a5bbed470&requestid=20261218053331214319720056&token=31850C%7CGM&pt=0&slot=8', price: 33900 },
+        { slot: '하의', name: '다크 워싱 와이드 데님', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9805167204&itemId=29362571294&vendorItemId=96275142083&traceid=V0-153-60541d172dbfb054&requestid=20261218053417515259097640&token=31850C%7CMIXED&pt=0&slot=10', price: 26900 },
+        { slot: '신발', name: '브라운 스웨이드 앵클 부츠', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=7792088220&itemId=21083714110&vendorItemId=93937424814&traceid=V0-153-a7e6714662345bb8&requestid=20261218053418513128505389&token=31850C%7CMIXED&pt=0&slot=6', price: 36990 }
+      ]
+    },
+    {
+      id: 'look_4',
+      issue: 'LOOK #04',
+      cat: 'him',
+      tags: ['him', 'office', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '차콜 롱코트 + 블랙 터틀넥 출근룩',
+      tagText: '#오피스룩 #롱코트룩 #꾸안꾸룩',
+      desc: '"어깨 라인 사는 롱코트 정석" — 차콜 싱글 코트에 블랙 터틀넥·슬랙스',
+      img: 'look-04.jpg',
+      items: [
+        { slot: '아우터', name: '차콜 헤비 울 싱글 롱코트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9814460104&itemId=29393479547&vendorItemId=96304684679&traceid=V0-153-38d34aa7d98a93e1&clickBeacon=ed886100-fa58-11f1-9dfa-0d9a94611869%7E3&requestid=20261218053207381036240097&token=31850C%7CMIXED&pt=1&slot=1', price: 259900 },
+        { slot: '상의', name: '블랙 터틀넥 니트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=7650256219&itemId=20353520446&vendorItemId=87611034056&traceid=V0-153-b7782304dc70f9b5&clickBeacon=3846e680-fa59-11f1-a132-bb7333f5724b%7E3&requestid=20261218053412667056341982&token=31850C%7CMIXED&pt=1&slot=1', price: 28500 },
+        { slot: '하의', name: '블랙 스트레이트 슬랙스', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9336636539&itemId=27686288713&vendorItemId=96044920229&traceid=V0-153-503c643c59b26704&clickBeacon=2aecee80-fa59-11f1-affb-cc36ae4e551c%7E3&requestid=20261218053350341061311455&token=31850C%7CMIXED&pt=1&slot=2', price: 29000 },
+        { slot: '신발', name: '블랙 레더 더비 슈즈', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8473679733&itemId=24519404285&vendorItemId=91542445607&traceid=V0-153-45f2322fe4912842&requestid=20261218053329259103864807&token=31850C%7CGM&pt=0&slot=3', price: 58880 }
+      ]
+    },
+    {
+      id: 'look_5',
+      issue: 'LOOK #05',
+      cat: 'him',
+      tags: ['him', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '브라운 무스탕 + 라이트 데님 캐주얼룩',
+      tagText: '#무스탕룩 #캐주얼룩 #데일리룩',
+      desc: '"밝은 데님으로 가볍게" — 크림 양털 카라 무스탕에 라이트 블루 스트레이트 데님',
+      img: 'look-05.jpg',
+      items: [
+        { slot: '아우터', name: '브라운 무스탕 트러커 자켓', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9069305448&itemId=26634249294&vendorItemId=93607035057&traceid=V0-153-aa68a0d113bac261&requestid=20261219053622553083814445&token=31850C%7CMIXED&pt=0&slot=8', price: 97110 },
+        { slot: '상의', name: '크림 골지 니트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8311119030&itemId=27357612077&vendorItemId=94916007481&traceid=V0-153-b9c2508cb2c5cbf7&clickBeacon=3a932070-fa59-11f1-a9f3-160f2ecb1c2b%7E3&requestid=20261218053416578061317807&token=31850C%7CMIXED&pt=1&slot=1', price: 35900 },
+        { slot: '하의', name: '라이트 블루 스트레이트 데님', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8746693376&itemId=25423791099&vendorItemId=92416932605&traceid=V0-153-1c90db2e5b6b679f&clickBeacon=2296d660-fa59-11f1-9664-d1af5de6e384%7E3&requestid=20261218053336316030744109&token=31850C%7CMIXED&pt=1&slot=2', price: 18900 },
+        { slot: '신발', name: '베이지 스웨이드 앵클 부츠', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9865178052&itemId=29549068897&vendorItemId=96454758838&traceid=V0-153-88fed102181b082e&requestid=20261219053630183094368775&token=31850C%7CMIXED&pt=0&slot=5', price: 31320 }
+      ]
+    },
+    {
+      id: 'look_6',
+      issue: 'LOOK #06',
+      cat: 'him',
+      tags: ['him', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '블랙 퍼 후드 봄버 + 카키 팬츠룩',
+      tagText: '#퍼후드 #카고룩 #겨울룩',
+      desc: '"추운 날엔 퍼 후드 하나로" — 블랙 퍼 후드 봄버 자켓에 카키 와이드 팬츠',
+      img: 'look-06.jpg',
+      items: [
+        { slot: '아우터', name: '블랙 퍼 후드 봄버 자켓', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9259582719&itemId=27395858301&vendorItemId=94361605701&traceid=V0-153-f0fa218c195b538f&requestid=20261219053637703104422299&token=31850C%7CMIXED&pt=0&slot=4', price: 52800 },
+        { slot: '상의', name: '차콜 라운드넥 니트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9750678493&itemId=29196519559&vendorItemId=96117108617&traceid=V0-153-1d3f9493c3cffb3b&clickBeacon=2cc04ef0-fa59-11f1-bb3e-554b09ef1724%7E3&requestid=20261218053353408218164199&token=31850C%7CMIXED&pt=1&slot=1', price: 19800 },
+        { slot: '하의', name: '카키 와이드 코튼 팬츠', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8869227558&itemId=25872750392&vendorItemId=92858871721&traceid=V0-153-c4b49610e109a99b&clickBeacon=bd9dc7d0-fb22-11f1-b574-ab8ced323633%7E3&requestid=20261219053645242179188516&token=31850C%7CMIXED&pt=1&slot=1', price: 26410 },
+        { slot: '신발', name: '블랙 레더 워커 부츠', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=7054380710&itemId=17474164609&vendorItemId=87101882934&traceid=V0-153-a1a8aefd3a141608&clickBeacon=2743e3b0-fa59-11f1-80bd-d14fea8aafff%7E3&requestid=20261218053344232055870027&token=31850C%7CMIXED&pt=1&slot=1', price: 42800 }
+      ]
+    },
+    {
+      id: 'look_7',
+      issue: 'LOOK #07',
+      cat: 'him',
+      tags: ['him', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '그레이 데님 퍼 자켓 + 워싱 데님룩',
+      tagText: '#데님자켓 #퍼자켓 #캐주얼룩',
+      desc: '"데님 온 데님도 퍼 후드로 포근하게" — 그레이 워싱 데님 자켓에 화이트 티·다크 데님',
+      img: 'look-07.jpg',
+      items: [
+        { slot: '아우터', name: '그레이 데님 퍼 후드 자켓', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=7917536850&itemId=21742138180&vendorItemId=88998153931&traceid=V0-153-3b4eab4135f7f59b&clickBeacon=c20ce1c0-fb22-11f1-9bc0-b527ceda1280%7E3&requestid=20261219053652760221565459&token=31850C%7CMIXED&pt=1&slot=1', price: 29800 },
+        { slot: '상의', name: '화이트 헤비 코튼 티', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9047629188&itemId=26553418897&vendorItemId=93537096380&traceid=V0-153-1d4804a659560108&clickBeacon=4ce9f370-fa59-11f1-b61e-4413258fe7d7%7E3&requestid=20261218053447361218167093&token=31850C%7CMIXED&pt=1&slot=1', price: 9900 },
+        { slot: '하의', name: '다크 그레이 워싱 데님', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9702614347&itemId=13780933354&vendorItemId=81031392933&traceid=V0-153-62b58f0324f51e92&clickBeacon=26b6bee0-fa59-11f1-ac41-e05edb5debbd%7E3&requestid=20261218053343284036244558&token=31850C%7CMIXED&pt=1&slot=1', price: 25800 },
+        { slot: '신발', name: '그레이 러닝 스니커즈', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8565485447&itemId=24845989301&vendorItemId=91853140066&traceid=V0-153-fb9e9e47159862e5&clickBeacon=c69ddb90-fb22-11f1-899a-25c561744421%7E3&requestid=20261219053700354258718191&token=31850C%7CMIXED&pt=1&slot=2', price: 50000 }
+      ]
+    },
+    {
+      id: 'look_8',
+      issue: 'LOOK #08',
+      cat: 'him',
+      tags: ['him', 'date'],
+      badge: '여자가 골라준 남자룩',
+      title: '버건디 자켓 + 브라운 슬랙스룩',
+      tagText: '#버건디룩 #가을룩 #남친룩',
+      desc: '"가을 감성 버건디 한 벌" — 버건디 자켓에 브라운 와이드 슬랙스, 크로스백 포인트',
+      img: 'look-08.jpg',
+      items: [
+        { slot: '아우터', name: '버건디 모직 자켓', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=7694935841&itemId=20586838011&vendorItemId=87661766915&traceid=V0-153-67c9701345a7de9a&clickBeacon=cb454390-fb22-11f1-abb6-ae065781bd42%7E3&requestid=20261219053708247158857394&token=31850C%7CMIXED&pt=1&slot=1', price: 32800 },
+        { slot: '하의', name: '브라운 와이드 슬랙스', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9131827977&itemId=27042667921&vendorItemId=96001573148&traceid=V0-153-f28f87d3ae822742&clickBeacon=20238c70-fa59-11f1-bbb3-5437836c3bc4%7E3&requestid=20261218053332163309725429&token=31850C%7CMIXED&pt=1&slot=1', price: 29900 },
+        { slot: '가방', name: '브라운 레더 크로스백', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=7879148632&itemId=21544035769&vendorItemId=94940265827&traceid=V0-153-7f65be4cf4da3342&clickBeacon=cfcfadb0-fb22-11f1-82b8-a9011eae14d7%7E3&requestid=20261219053715853035751312&token=31850C%7CMIXED&pt=1&slot=4', price: 30900 },
+        { slot: '신발', name: '브라운 레더 더비 슈즈', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8312050099&itemId=23985540839&vendorItemId=91006609728&traceid=V0-153-fdf8c9977ca12c67&clickBeacon=d4590660-fb22-11f1-953d-1bdb5aa36ec9%7E3&requestid=20261219053723448283196105&token=31850C%7CMIXED&pt=1&slot=2', price: 16900 }
+      ]
+    },
+    {
+      id: 'look_9',
+      issue: 'LOOK #09',
+      cat: 'her',
+      tags: ['her', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '크림 니트 + 블랙 플리츠 미니 + 롱부츠룩',
+      tagText: '#여친룩 #미니스커트 #롱부츠룩',
+      desc: '"입자마자 다리 길어 보이는" — 크림 케이블 니트에 블랙 플리츠 미니스커트·롱부츠',
+      img: 'look-09.jpg',
+      items: [
+        { slot: '아우터', name: '블랙 숏 무스탕 자켓 (추천 매치)', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9878485478&itemId=29596437684&vendorItemId=96499979409&traceid=V0-153-0206fc561181d72b&requestid=20261218053304243259099469&token=31850C%7CGM&pt=0&slot=1', price: 76200 },
+        { slot: '상의', name: '크림 케이블 라운드넥 니트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9777714870&itemId=29270997685&vendorItemId=96188168797&traceid=V0-153-0768203731d728c8&clickBeacon=f9bdd630-fa58-11f1-8705-2bac643a1c8d%7E3&requestid=20261218053227847055590094&token=31850C%7CMIXED&pt=1&slot=3', price: 19800 },
+        { slot: '하의', name: '블랙 플리츠 미니스커트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9878266453&itemId=29595761256&vendorItemId=96499360579&traceid=V0-153-d0c136996506300e&requestid=20261219053730890041683626&token=31850C%7CMIXED&pt=0&slot=5', price: 20900 },
+        { slot: '신발', name: '블랙 레더 롱부츠', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9252437711&itemId=27367545099&vendorItemId=83637167265&traceid=V0-153-ad968248fff3e2a1&clickBeacon=ef63b0b0-fa58-11f1-aa4e-fb47aa2c4827%7E3&requestid=20261218053210488309725840&token=31850C%7CMIXED&pt=1&slot=1', price: 23900 }
+      ]
+    },
+    {
+      id: 'look_10',
+      issue: 'LOOK #10',
+      cat: 'her',
+      tags: ['her', 'office', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '카멜 하프 자켓 + 크림 와이드 슬랙스룩',
+      tagText: '#카멜룩 #오피스룩 #데이트룩',
+      desc: '"부드러운 카멜 톤 온 크림" — 카멜 울 자켓에 크림 와이드 슬랙스',
+      img: 'look-10.jpg',
+      items: [
+        { slot: '아우터', name: '카멜 하프 울 자켓', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9849404765&itemId=29503021659&vendorItemId=96410414193&traceid=V0-153-2cd3ac92a1dbbe27&requestid=20261219053738394094362893&token=31850C%7CGM&pt=0&slot=2', price: 59520 },
+        { slot: '상의', name: '크림 라운드넥 니트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=6758328914&itemId=15831023920&vendorItemId=83042692309&traceid=V0-153-fb3956d8975d4086&clickBeacon=0ad683e0-fa59-11f1-be67-3d5385bd1bad%7E3&requestid=20261218053256522179184144&token=31850C%7CMIXED&pt=1&slot=1', price: 15890 },
+        { slot: '하의', name: '크림 와이드 슬랙스', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9537491809&itemId=28447470706&vendorItemId=95398148857&traceid=V0-153-1f50154ec971ab7d&clickBeacon=040b5180-fa59-11f1-88e8-34b5224fcccc%7E3&requestid=20261218053245121228351775&token=31850C%7CMIXED&pt=1&slot=3', price: 18500 },
+        { slot: '신발', name: '베이지 앵클 부츠 (추천 매치)', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8400991126&itemId=24284285686&vendorItemId=91300588494&traceid=V0-153-7d753fdaf860efab&clickBeacon=e1b37390-fb22-11f1-88e8-8989539804c5%7E3&requestid=20261219053745856083812094&token=31850C%7CMIXED&pt=1&slot=1', price: 39900 }
+      ]
+    },
+    {
+      id: 'look_11',
+      issue: 'LOOK #11',
+      cat: 'her',
+      tags: ['her', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '브라운 가디건 + 베이지 플리츠 미디룩',
+      tagText: '#가디건룩 #미디스커트 #가을룩',
+      desc: '"가을 감성 그대로" — 브라운 크롭 가디건에 베이지 플리츠 미디스커트',
+      img: 'look-11.jpg',
+      items: [
+        { slot: '아우터', name: '브라운 크롭 니트 가디건', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=7183430839&itemId=18121492206&vendorItemId=85272613050&traceid=V0-153-c641aa3c30cb76fb&clickBeacon=e630be50-fb22-11f1-bc39-2d9831ec0fb9%7E3&requestid=20261219053753361283192452&token=31850C%7CMIXED&pt=1&slot=1', price: 19900 },
+        { slot: '상의', name: '크림 라운드넥 니트 탑', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8547990881&itemId=24752888847&vendorItemId=93659825605&traceid=V0-153-9422acf275c16519&clickBeacon=0ad683e0-fa59-11f1-82ab-59d97d6a8360%7E3&requestid=20261218053256522179184144&token=31850C%7CMIXED&pt=1&slot=3', price: 15800 },
+        { slot: '하의', name: '베이지 플리츠 미디스커트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9016307585&itemId=26444241479&vendorItemId=93419786243&traceid=V0-153-fae0bd880c77689e&clickBeacon=0e2eaf90-fa59-11f1-96c1-3435ddb21a69%7E3&requestid=20261218053302160283788528&token=31850C%7CMIXED&pt=1&slot=1', price: 33300 },
+        { slot: '신발', name: '브라운 스웨이드 앵클 부츠', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9729372925&itemId=29115138035&vendorItemId=96039707989&traceid=V0-153-67a721d5f86b5cd8&requestid=20261218053321858148281081&token=31850C%7CMIXED&pt=0&slot=9', price: 16950 }
+      ]
+    },
+    {
+      id: 'look_12',
+      issue: 'LOOK #12',
+      cat: 'her',
+      tags: ['her', 'office', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '차콜 롱코트 + 크림 터틀넥 출근룩',
+      tagText: '#오피스룩 #롱코트룩 #출근룩',
+      desc: '"단정한 오피스 정석" — 차콜 싱글 롱코트에 크림 터틀넥·슬랙스',
+      img: 'look-12.jpg',
+      items: [
+        { slot: '아우터', name: '차콜 싱글 롱코트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9847235841&itemId=29496952469&vendorItemId=96404533926&traceid=V0-153-0f5c2ced99d0c479&requestid=20261219053800902186360602&token=31850C%7CMIXED&pt=0&slot=7', price: 23700 },
+        { slot: '상의', name: '크림 터틀넥 니트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9766789378&itemId=29232658512&vendorItemId=96151607832&traceid=V0-153-06b97d4521b452a3&clickBeacon=ef27f870-fb22-11f1-9989-0797b21c902c%7E3&requestid=20261219053808452035752504&token=31850C%7CMIXED&pt=1&slot=3', price: 21900 },
+        { slot: '하의', name: '차콜 스트레이트 슬랙스', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9237374109&itemId=27311895075&vendorItemId=94278339419&traceid=V0-153-c732466375001b54&requestid=20261219053815887058749159&token=31850C%7CMIXED&pt=0&slot=2', price: 42990 },
+        { slot: '신발', name: '블랙 레더 앵클 부츠', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=7773760468&itemId=20994068193&vendorItemId=88058411247&traceid=V0-153-00e07599d6689d34&clickBeacon=faf089d0-fa58-11f1-a9a9-0817146ae544%7E3&requestid=20261218053229813179187365&token=31850C%7CMIXED&pt=1&slot=1', price: 47900 }
+      ]
+    },
+    {
+      id: 'look_13',
+      issue: 'LOOK #13',
+      cat: 'her',
+      tags: ['her', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '아이보리 크롭 패딩 + 블루 데님룩',
+      tagText: '#패딩룩 #데일리룩 #꾸안꾸룩',
+      desc: '"짧은 패딩으로 비율 보정" — 아이보리 크롭 패딩에 블루 스트레이트 데님·스니커즈',
+      img: 'look-13.jpg',
+      items: [
+        { slot: '아우터', name: '아이보리 크롭 패딩 점퍼', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9694709051&itemId=28996963274&vendorItemId=96036368474&traceid=V0-153-cd1ade50c84aa315&requestid=20261218053312441148289008&token=31850C%7CMIXED&pt=0&slot=7', price: 37900 },
+        { slot: '상의', name: '크림 골지 니트 (추천 매치)', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9752556232&itemId=29202302026&vendorItemId=96122591126&traceid=V0-153-f4e2b9652aa5ae7d&clickBeacon=f75d50f0-fa58-11f1-9291-8fd47025b077%7E3&requestid=20261218053223848148286734&token=31850C%7CMIXED&pt=1&slot=1', price: 14800 },
+        { slot: '하의', name: '블루 스트레이트 데님', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8006263853&itemId=22317129108&vendorItemId=96460013931&traceid=V0-153-31cdae781875a453&requestid=20261218053257593061317966&token=31850C%7CMIXED&pt=0&slot=8', price: 15610 },
+        { slot: '신발', name: '화이트 레더 스니커즈', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=6812377961&itemId=16119937502&vendorItemId=83316787026&traceid=V0-153-1943f79810200243&requestid=20261218053258540228355209&token=31850C%7CGM&pt=0&slot=3', price: 14990 }
+      ]
+    },
+    {
+      id: 'look_14',
+      issue: 'LOOK #14',
+      cat: 'her',
+      tags: ['her', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '네이비 더플코트 + 그레이 니트룩',
+      tagText: '#더플코트 #겨울룩 #데이트룩',
+      desc: '"후드 달린 더플코트로 귀엽게" — 네이비 더플코트에 그레이 니트·차콜 슬랙스',
+      img: 'look-14.jpg',
+      items: [
+        { slot: '아우터', name: '네이비 덕다운 더플코트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9793866803&itemId=29323861858&vendorItemId=96238315016&traceid=V0-153-8e1035fa6287846a&requestid=20261219053823429084336280&token=31850C%7CGM&pt=0&slot=10', price: 49800 },
+        { slot: '상의', name: '그레이 라운드넥 니트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9025142891&itemId=26468090113&vendorItemId=93452249359&traceid=V0-153-429f596d02e3d86b&clickBeacon=14e325a0-fa59-11f1-a36c-387b1184151f%7E3&requestid=20261218053313395052690819&token=31850C%7CMIXED&pt=1&slot=4', price: 19800 },
+        { slot: '하의', name: '차콜 와이드 슬랙스', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8609260161&itemId=24968917910&vendorItemId=92009746675&traceid=V0-153-041d08187380027d&clickBeacon=fc994900-fb22-11f1-bcb5-a8bb926a6fc3%7E3&requestid=20261219053830878083811940&token=31850C%7CMIXED&pt=1&slot=1', price: 16900 },
+        { slot: '신발', name: '브라운 스웨이드 캐주얼 슈즈', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9749376306&itemId=29191620196&vendorItemId=96167769103&traceid=V0-153-e4547e148a8877d6&clickBeacon=19f75930-fa59-11f1-95f3-5e3f750acaae%7E3&requestid=20261218053321858148281081&token=31850C%7CMIXED&pt=1&slot=2', price: 25900 }
+      ]
+    },
+    {
+      id: 'look_15',
+      issue: 'LOOK #15',
+      cat: 'her',
+      tags: ['her', 'office', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '트위드 자켓 + 블랙 슬랙스 하객룩',
+      tagText: '#트위드룩 #하객룩 #오피스룩',
+      desc: '"모임 있는 날엔 트위드" — 블랙 체크 트위드 자켓에 블랙 슬랙스',
+      img: 'look-15.jpg',
+      items: [
+        { slot: '아우터', name: '블랙 체크 트위드 자켓', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9872932306&itemId=29576893537&vendorItemId=96481322159&traceid=V0-153-a8f266ebc9907add&clickBeacon=160d74d0-fa59-11f1-b60f-59ebead82fd7%7E3&requestid=20261218053315348061312614&token=31850C%7CMIXED&pt=1&slot=3', price: 29800 },
+        { slot: '상의', name: '블랙 슬림 니트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=7967516887&itemId=22052595967&vendorItemId=89099854469&traceid=V0-153-81b69939310c1c46&requestid=20261218053305333283789482&token=31850C%7CMIXED&pt=0&slot=7', price: 24900 },
+        { slot: '하의', name: '블랙 와이드 슬랙스', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9778382363&itemId=29273490947&vendorItemId=96190541136&traceid=V0-153-2c99b56c8af38122&clickBeacon=fcde5010-fa58-11f1-b594-878a008a5a45%7E3&requestid=20261218053233041216165872&token=31850C%7CMIXED&pt=1&slot=2', price: 15000 },
+        { slot: '신발', name: '블랙 레더 앵클 부츠', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=2267305211&itemId=3886807593&vendorItemId=71889491318&traceid=V0-153-c3e0c5219dd2bcc6&clickBeacon=faf089d0-fa58-11f1-85b0-02608bed0d88%7E3&requestid=20261218053229813179187365&token=31850C%7CMIXED&pt=1&slot=3', price: 50800 }
+      ]
+    },
+    {
+      id: 'look_16',
+      issue: 'LOOK #16',
+      cat: 'her',
+      tags: ['her', 'date'],
+      badge: '남자가 골라준 여자룩',
+      title: '무스탕 자켓 + 크림 미디스커트룩',
+      tagText: '#무스탕룩 #미디스커트 #데이트룩',
+      desc: '"포근한 무스탕에 크림 스커트" — 크림 양털 카라 무스탕에 크림 미디스커트·앵클부츠',
+      img: 'look-16.jpg',
+      items: [
+        { slot: '아우터', name: '토프 무스탕 양털 자켓', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8539540562&itemId=24722980915&vendorItemId=91732533169&traceid=V0-153-f7c846a28e2f5aa2&clickBeacon=01044440-fb23-11f1-a911-8cbf2fb1d411%7E3&requestid=20261219053838405179183259&token=31850C%7CMIXED&pt=1&slot=1', price: 56000 },
+        { slot: '상의', name: '크림 라운드넥 니트 (추천 매치)', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9180846358&itemId=27074707949&vendorItemId=94043231291&traceid=V0-153-21fd32d4df10ee33&clickBeacon=f9bdd630-fa58-11f1-9d86-08fdc01ab4db%7E3&requestid=20261218053227847055590094&token=31850C%7CMIXED&pt=1&slot=4', price: 15000 },
+        { slot: '하의', name: '크림 미디스커트', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8376731352&itemId=24203836969&vendorItemId=91221374685&traceid=V0-153-ff7c66d608f026f8&requestid=20261219053845824179184775&token=31850C%7CMIXED&pt=0&slot=6', price: 21150 },
+        { slot: '신발', name: '베이지 앵클 부츠', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=6081779889&itemId=11278157837&vendorItemId=78555024872&traceid=V0-153-1b9f999d61f59382&requestid=20261219053745856083812094&token=31850C%7CMIXED&pt=0&slot=9', price: 37900 }
+      ]
+    }
+  ];
 
   const listView = document.getElementById('listView');
   const detailView = document.getElementById('detailView');
