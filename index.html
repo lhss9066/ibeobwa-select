@@ -155,6 +155,35 @@
     color: var(--accent-text);
     border-color: var(--accent);
   }
+  .tabs[hidden] { display: none; }
+  .collection-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 14px 0 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .collection-bar[hidden] { display: none; }
+  .collection-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .collection-clear {
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: var(--text-sub);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -469,6 +498,11 @@
       <button class="tab" data-filter="him">여자가 골라준 남자룩</button>
       <button class="tab" data-filter="date">데이트룩</button>
       <button class="tab" data-filter="office">출근룩</button>
+    </div>
+
+    <div class="collection-bar" id="collectionBar" hidden>
+      <span class="collection-title" id="collectionTitle"></span>
+      <button class="collection-clear" id="collectionClear" type="button">전체 코디 보기</button>
     </div>
 
     <div class="empty-state" id="emptyState" hidden>
@@ -1066,7 +1100,21 @@
   const detailView = document.getElementById('detailView');
   const lookGrid = document.getElementById('lookGrid');
   const lookCount = document.getElementById('lookCount');
+  const filterTabsEl = document.getElementById('filterTabs');
+  const collectionBar = document.getElementById('collectionBar');
+  const collectionTitle = document.getElementById('collectionTitle');
+  const collectionClear = document.getElementById('collectionClear');
+
+  /* 댓글 직링크(?v=...)로 들어오는 모음집 — 홈 위에 한 칸 쌓고 뒤로가기 시 홈으로 돌아온다 */
+  const COLLECTIONS = {
+    winter8: {
+      title: '17~24번 착장 모아보기',
+      ids: ['look_17', 'look_18', 'look_19', 'look_20', 'look_21', 'look_22', 'look_23', 'look_24']
+    }
+  };
+
   let activeFilter = 'all';
+  let activeCollection = null;
   let currentLookId = null;
 
   function isLiked(id) {
@@ -1080,10 +1128,17 @@
 
   function renderGrid() {
     lookGrid.innerHTML = '';
-    const filtered = LOOKS.filter(l => activeFilter === 'all' || l.tags.includes(activeFilter));
+    const base = activeCollection
+      ? LOOKS.filter(l => activeCollection.ids.includes(l.id))
+      : LOOKS;
+    const filtered = activeCollection
+      ? base
+      : base.filter(l => activeFilter === 'all' || l.tags.includes(activeFilter));
     lookCount.textContent = filtered.length + ' LOOKS';
     const isEmpty = LOOKS.length === 0;
-    document.getElementById('filterTabs').hidden = isEmpty;
+    filterTabsEl.hidden = isEmpty || !!activeCollection;
+    collectionBar.hidden = !activeCollection;
+    if (activeCollection) collectionTitle.textContent = activeCollection.title;
     document.getElementById('emptyState').hidden = !isEmpty;
     if (isEmpty) return;
 
@@ -1172,42 +1227,106 @@
     favBtn.textContent = next ? '♥' : '♡';
   });
 
-  function closeDetail(fromPop) {
+  function setFilter(key) {
+    const valid = ['all', 'her', 'him', 'date', 'office'];
+    activeFilter = valid.includes(key) ? key : 'all';
+    document.querySelectorAll('.tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.filter === activeFilter);
+    });
+  }
+
+  /* 리스트 화면(홈·모음집·카테고리)을 history 상태에 맞춰 복원한다 */
+  function applyListState(st) {
     detailView.classList.remove('open');
     listView.classList.remove('hidden');
     currentLookId = null;
+    if (st && st.view === 'collection' && st.v && COLLECTIONS[st.v]) {
+      activeCollection = COLLECTIONS[st.v];
+      setFilter('all');
+    } else {
+      activeCollection = null;
+      setFilter(st && st.filter ? st.filter : 'all');
+    }
     renderGrid();
-    if (!fromPop && history.state && history.state.lookId) history.back();
   }
 
-  document.getElementById('backBtn').addEventListener('click', () => closeDetail(false));
+  function closeDetail() {
+    if (history.state && history.state.lookId) {
+      history.back();
+      return;
+    }
+    applyListState(history.state);
+  }
+
+  document.getElementById('backBtn').addEventListener('click', () => closeDetail());
+
+  collectionClear.addEventListener('click', () => {
+    if (history.state && history.state.view === 'collection') {
+      history.back();
+    } else {
+      applyListState({ grid: true, filter: 'all' });
+    }
+  });
 
   window.addEventListener('popstate', (e) => {
-    if (e.state && e.state.lookId) openDetail(e.state.lookId, true);
-    else closeDetail(true);
+    const st = e.state;
+    if (st && st.lookId) {
+      openDetail(st.lookId, true);
+    } else {
+      applyListState(st);
+    }
   });
 
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      activeFilter = tab.dataset.filter;
+      setFilter(tab.dataset.filter);
+      activeCollection = null;
       renderGrid();
+      if (!(history.state && history.state.lookId)) {
+        try { history.replaceState({ grid: true, filter: activeFilter }, '', location.pathname); } catch (err) {}
+      }
     });
   });
 
   renderGrid();
 
-  (function openLookFromQuery() {
-    const raw = new URLSearchParams(location.search).get('look');
-    if (!raw) return;
-    const num = parseInt(raw, 10);
-    if (!Number.isFinite(num)) return;
-    const id = 'look_' + num;
-    if (LOOKS.some(l => l.id === id)) {
-      history.replaceState({ grid: true }, '', location.pathname);
-      openDetail(id);
+  /* 직링크(URL 파라미터)로 진입해도 먼저 홈(location.pathname)을 history 바닥에 깔고,
+     그 위에 현재 상세/모음집 상태를 1칸 쌓는다. 뒤로가기(popstate) 시 사이트 밖으로
+     나가지 않고 마켓 홈으로 돌아온다. */
+  (function initFromQuery() {
+    const params = new URLSearchParams(location.search);
+    const rawLook = params.get('look');
+    const rawV = params.get('v');
+
+    if (rawLook) {
+      const num = parseInt(rawLook, 10);
+      const id = Number.isFinite(num) ? 'look_' + num : null;
+      if (id && LOOKS.some(l => l.id === id)) {
+        if (history.state && history.state.lookId === id) {
+          openDetail(id, true);
+          return;
+        }
+        history.replaceState({ grid: true, filter: 'all' }, '', location.pathname);
+        openDetail(id);
+        return;
+      }
     }
+
+    if (rawV && COLLECTIONS[rawV]) {
+      if (history.state && history.state.view === 'collection' && history.state.v === rawV) {
+        applyListState({ view: 'collection', v: rawV });
+        return;
+      }
+      history.replaceState({ grid: true, filter: 'all' }, '', location.pathname);
+      history.pushState({ view: 'collection', v: rawV }, '', location.pathname + '?v=' + encodeURIComponent(rawV));
+      applyListState({ view: 'collection', v: rawV });
+      return;
+    }
+
+    if (!history.state) {
+      history.replaceState({ grid: true, filter: activeFilter }, '', location.pathname);
+    }
+    renderGrid();
   })();
 </script>
 </body>
