@@ -275,6 +275,67 @@
     text-overflow: ellipsis;
   }
 
+  .search-bar { margin: 14px 0 0; }
+  .search-bar[hidden] { display: none; }
+  .search-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .search-input::placeholder { color: var(--text-sub); }
+  .search-input:focus { border-color: var(--accent); }
+  .badge-budget {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: #E6F0E0;
+    color: #3B6136;
+  }
+  .badge-rank {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    background: var(--accent);
+    color: var(--accent-text);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  }
+  .card-total {
+    margin: 6px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .hero-total {
+    display: inline-block;
+    margin: 10px 0 0;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  @media (prefers-color-scheme: dark) {
+    .badge-budget { background: #24352A; color: #A9D3B0; }
+  }
+
   /* Detail View (1번 매거진 룩북 상세) */
   .detail-view { display: none; }
   .detail-view.open { display: block; }
@@ -492,8 +553,14 @@
       <span class="count-pill" id="lookCount">0 LOOKS</span>
     </header>
 
+    <div class="search-bar" id="searchBar">
+      <input class="search-input" id="searchInput" type="search" placeholder="아이템·스타일·번호 검색 (예: 패딩, 슬랙스, 13)" aria-label="아이템·스타일·번호 검색" autocomplete="off" enterkeyhint="search">
+    </div>
+
     <div class="tabs" id="filterTabs" role="tablist">
       <button class="tab active" data-filter="all">전체</button>
+      <button class="tab" data-filter="top">TOP 10</button>
+      <button class="tab" data-filter="budget">가성비 한벌룩</button>
       <button class="tab" data-filter="her">남자가 골라준 여자룩</button>
       <button class="tab" data-filter="him">여자가 골라준 남자룩</button>
       <button class="tab" data-filter="date">데이트룩</button>
@@ -510,6 +577,11 @@
       <p class="empty-sub">매일 08:30 · 20:15 업데이트</p>
     </div>
 
+    <div class="empty-state" id="noResult" hidden>
+      <p class="empty-title" id="noResultTitle">검색 결과가 없어요</p>
+      <p class="empty-sub">다른 키워드나 번호로 찾아보세요</p>
+    </div>
+
     <main class="grid" id="lookGrid"></main>
   </section>
 
@@ -524,11 +596,14 @@
         <div class="hero-media">
           <img id="detailImg" src="" alt="">
           <span class="badge" id="detailBadge"></span>
+          <span class="badge-budget" id="detailBudget" hidden>가성비</span>
+          <span class="badge-rank" id="detailRank" hidden></span>
           <button class="fav-btn" id="detailFav" aria-label="찜하기">♡</button>
         </div>
         <div class="hero-caption">
           <h2 class="hero-title" id="detailTitle"></h2>
           <p class="hero-desc" id="detailDesc"></p>
+          <p class="hero-total" id="detailTotal"></p>
         </div>
       </div>
 
@@ -1397,6 +1472,143 @@
   let activeCollection = null;
   let currentLookId = null;
 
+  /* 조회수 Worker(ibeobwa-views) + KV(IBEOBWA_VIEWS) — 방문자 화면에는 조회수 숫자를 표시하지 않는다 */
+  const VIEWS_API = 'https://ibeobwa-views.lhss9066.workers.dev';
+  const TOP_MAX = 10;
+  const BUDGET_MAX = 120000;
+  const TOP_FALLBACK_IDS = ['look_13', 'look_2', 'look_14', 'look_1', 'look_33', 'look_25', 'look_17', 'look_41', 'look_44', 'look_8'];
+  const HIT_KEY = 'ib_hit_20261221';
+
+  let viewCounts = {};
+  let topList = [];
+  let topRank = {};
+  let searchQuery = '';
+
+  const TOTAL = {};
+  LOOKS.forEach(l => {
+    const sum = (l.items || []).reduce((acc, it) => acc + (Number(it.price) || 0), 0);
+    if (sum > 0) TOTAL[l.id] = sum;
+  });
+  const BUDGET_SET = {};
+  LOOKS.forEach(l => { if (TOTAL[l.id] && TOTAL[l.id] <= BUDGET_MAX) BUDGET_SET[l.id] = true; });
+
+  function fmtWon(n) {
+    return Number(n).toLocaleString('ko-KR') + '원';
+  }
+  function lookNo(look) {
+    const n = parseInt(String(look.id).replace(/[^0-9]/g, ''), 10);
+    return Number.isFinite(n) ? n : 9999;
+  }
+
+  function recomputeTop() {
+    const ranked = LOOKS
+      .filter(l => (viewCounts[l.id] || 0) > 0)
+      .sort((a, b) => ((viewCounts[b.id] || 0) - (viewCounts[a.id] || 0)) || (lookNo(a) - lookNo(b)))
+      .map(l => l.id);
+    const out = [];
+    const seen = {};
+    ranked.forEach(id => {
+      if (out.length < TOP_MAX && !seen[id]) { out.push(id); seen[id] = true; }
+    });
+    TOP_FALLBACK_IDS.forEach(id => {
+      if (out.length < TOP_MAX && !seen[id] && LOOKS.some(l => l.id === id)) { out.push(id); seen[id] = true; }
+    });
+    LOOKS.forEach(l => {
+      if (out.length < TOP_MAX && !seen[l.id]) { out.push(l.id); seen[l.id] = true; }
+    });
+    topList = out;
+    topRank = {};
+    topList.forEach((id, i) => { topRank[id] = i + 1; });
+  }
+
+  function updateDetailRank(look) {
+    const el = document.getElementById('detailRank');
+    const rank = look ? topRank[look.id] : null;
+    if (rank) {
+      el.textContent = 'TOP ' + rank;
+      el.hidden = false;
+    } else {
+      el.textContent = '';
+      el.hidden = true;
+    }
+  }
+
+  function loadStats() {
+    fetch(VIEWS_API + '/stats', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(data => {
+        const counts = data && data.counts;
+        if (!counts) return;
+        const next = {};
+        Object.keys(counts).forEach(k => {
+          if (LOOKS.some(l => l.id === k)) {
+            const n = Number(counts[k]) || 0;
+            if (n > 0) next[k] = n;
+          }
+        });
+        viewCounts = next;
+        recomputeTop();
+        if (currentLookId && detailView.classList.contains('open')) {
+          updateDetailRank(LOOKS.find(l => l.id === currentLookId));
+        }
+        renderGrid();
+      })
+      .catch(() => {});
+  }
+
+  function sendHit(id) {
+    if (!id) return;
+    let sent = {};
+    try { sent = JSON.parse(sessionStorage.getItem(HIT_KEY) || '{}') || {}; } catch (e) { sent = {}; }
+    if (sent[id]) return;
+    sent[id] = 1;
+    try { sessionStorage.setItem(HIT_KEY, JSON.stringify(sent)); } catch (e) {}
+    fetch(VIEWS_API + '/hit?id=' + encodeURIComponent(id), { method: 'POST', keepalive: true })
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.ok && typeof data.count === 'number') {
+          viewCounts[id] = data.count;
+          recomputeTop();
+          if (currentLookId === id && detailView.classList.contains('open')) {
+            updateDetailRank(LOOKS.find(l => l.id === id));
+          }
+          if (!detailView.classList.contains('open')) renderGrid();
+        }
+      })
+      .catch(() => {});
+  }
+
+  function searchTokens() {
+    return searchQuery.toLowerCase().split(/[\s,]+/).map(s => s.trim()).filter(Boolean);
+  }
+  function lookHaystack(look) {
+    const parts = [look.issue, look.title, look.desc, look.tagText, look.badge];
+    (look.items || []).forEach(it => parts.push(it.name));
+    return parts.filter(Boolean).join(' ').toLowerCase();
+  }
+  function filteredLooks() {
+    let base;
+    if (activeCollection) {
+      base = activeCollection.ids.map(id => LOOKS.find(l => l.id === id)).filter(Boolean);
+    } else if (activeFilter === 'top') {
+      base = topList.map(id => LOOKS.find(l => l.id === id)).filter(Boolean);
+    } else if (activeFilter === 'budget') {
+      base = LOOKS.filter(l => BUDGET_SET[l.id]);
+    } else if (activeFilter === 'all') {
+      base = LOOKS.slice();
+    } else {
+      base = LOOKS.filter(l => (l.tags || []).includes(activeFilter));
+    }
+    const tokens = searchTokens();
+    if (tokens.length) {
+      base = base.filter(l => {
+        const hay = lookHaystack(l);
+        return tokens.every(t => hay.indexOf(t) !== -1);
+      });
+    }
+    return base;
+  }
+
   function isLiked(id) {
     return localStorage.getItem('fav_' + id) === '1';
   }
@@ -1408,33 +1620,43 @@
 
   function renderGrid() {
     lookGrid.innerHTML = '';
-    const base = activeCollection
-      ? LOOKS.filter(l => activeCollection.ids.includes(l.id))
-      : LOOKS;
-    const filtered = activeCollection
-      ? base
-      : base.filter(l => activeFilter === 'all' || l.tags.includes(activeFilter));
+    const filtered = filteredLooks();
     lookCount.textContent = filtered.length + ' LOOKS';
     const isEmpty = LOOKS.length === 0;
     filterTabsEl.hidden = isEmpty || !!activeCollection;
+    document.getElementById('searchBar').hidden = isEmpty;
     collectionBar.hidden = !activeCollection;
     if (activeCollection) collectionTitle.textContent = activeCollection.title;
     document.getElementById('emptyState').hidden = !isEmpty;
-    if (isEmpty) return;
+    if (isEmpty) {
+      document.getElementById('noResult').hidden = true;
+      return;
+    }
+    const noResultEl = document.getElementById('noResult');
+    noResultEl.hidden = filtered.length !== 0;
+    if (filtered.length === 0) {
+      document.getElementById('noResultTitle').textContent = searchTokens().length ? '검색 결과가 없어요' : '해당하는 착장이 없어요';
+    }
 
     filtered.forEach(look => {
       const card = document.createElement('article');
       card.className = 'card';
       const liked = isLiked(look.id);
+      const rank = topRank[look.id];
+      const total = TOTAL[look.id];
+      const isBudget = !!BUDGET_SET[look.id];
       card.innerHTML = `
         <div class="card-media${look.sheet ? ' media-sheet' : ''}">
           <img src="${look.img}" alt="${look.title}" loading="lazy"${look.sheet ? ` style="transform:translate(${look.sheet === '1,0' || look.sheet === '1,1' ? '-50%' : '0'},${look.sheet === '0,1' || look.sheet === '1,1' ? '-50%' : '0'})"` : ''}>
           <span class="badge ${look.cat}">${look.badge}</span>
+          ${isBudget ? '<span class="badge-budget">가성비</span>' : ''}
+          ${rank ? `<span class="badge-rank">TOP ${rank}</span>` : ''}
           <button class="fav-btn ${liked ? 'liked' : ''}" aria-label="찜하기">${liked ? '♥' : '♡'}</button>
         </div>
         <div class="card-meta">
           <h2 class="card-title">${look.title}</h2>
           <p class="card-tag">${look.tagText}</p>
+          ${total ? `<p class="card-total">한 벌 ${fmtWon(total)}</p>` : ''}
         </div>
       `;
       const favBtn = card.querySelector('.fav-btn');
@@ -1469,6 +1691,12 @@
     badge.textContent = look.badge;
     document.getElementById('detailTitle').textContent = look.title;
     document.getElementById('detailDesc').textContent = look.desc;
+    const totalEl = document.getElementById('detailTotal');
+    const total = TOTAL[look.id];
+    totalEl.textContent = total ? '한 벌 ' + fmtWon(total) : '';
+    totalEl.hidden = !total;
+    document.getElementById('detailBudget').hidden = !BUDGET_SET[look.id];
+    updateDetailRank(look);
 
     const favBtn = document.getElementById('detailFav');
     const liked = isLiked(look.id);
@@ -1497,6 +1725,7 @@
     listView.classList.add('hidden');
     detailView.classList.add('open');
     window.scrollTo(0, 0);
+    sendHit(id);
   }
 
   document.getElementById('detailFav').addEventListener('click', () => {
@@ -1508,7 +1737,7 @@
   });
 
   function setFilter(key) {
-    const valid = ['all', 'her', 'him', 'date', 'office'];
+    const valid = ['all', 'top', 'budget', 'her', 'him', 'date', 'office'];
     activeFilter = valid.includes(key) ? key : 'all';
     document.querySelectorAll('.tab').forEach(t => {
       t.classList.toggle('active', t.dataset.filter === activeFilter);
@@ -1568,6 +1797,12 @@
     });
   });
 
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchQuery = e.target.value || '';
+    renderGrid();
+  });
+
+  recomputeTop();
   renderGrid();
 
   /* 직링크(URL 파라미터)로 진입해도 먼저 홈(location.pathname)을 history 바닥에 깔고,
@@ -1608,6 +1843,8 @@
     }
     renderGrid();
   })();
+
+  loadStats();
 </script>
 </body>
 </html>
