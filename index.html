@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FAF8F5">
-<title>입어봐 셀렉트</title>
-<meta name="description" content="여자가 남자옷, 남자가 여자옷을 골라주는 현실 코디 마켓 · 매일 08:30 · 20:15 업데이트">
+<title>할매가 골라준 옷</title>
+<meta name="description" content="또 검정 패딩만 입으려고 할매가 안 촌스럽게 한 벌 딱 골라 놨다 · 여자가 골라주는 남자 코디, 남자가 골라주는 여자 코디, 매일 08:30 · 20:15 새 룩 업데이트">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="입어봐 셀렉트">
-<meta property="og:title" content="입어봐 셀렉트 · 남녀 코디 마켓">
-<meta property="og:description" content="여자가 남자옷, 남자가 여자옷을 골라주는 현실 코디 마켓 · 매일 08:30 · 20:15 업데이트">
+<meta property="og:site_name" content="할매가 골라준 옷">
+<meta property="og:title" content="할매가 골라준 옷 · 남녀 코디 마켓">
+<meta property="og:description" content="또 검정 패딩만 입으려고 할매가 안 촌스럽게 한 벌 딱 골라 놨다">
 <meta property="og:image" content="https://ibeobwa-select.pages.dev/og-logo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="입어봐 셀렉트 · 남녀 코디 마켓">
-<meta name="twitter:description" content="여자가 남자옷, 남자가 여자옷을 골라주는 현실 코디 마켓 · 매일 08:30 · 20:15 업데이트">
+<meta name="twitter:title" content="할매가 골라준 옷 · 남녀 코디 마켓">
+<meta name="twitter:description" content="또 검정 패딩만 입으려고 할매가 안 촌스럽게 한 벌 딱 골라 놨다 · 여자가 골라주는 남자 코디, 남자가 골라주는 여자 코디">
 <meta name="twitter:image" content="https://ibeobwa-select.pages.dev/og-logo.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -104,11 +104,13 @@
     font-size: 16px;
     font-weight: 700;
     letter-spacing: -0.02em;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    line-height: 1.25;
+    word-break: keep-all;
   }
   .handle {
+    display: inline-block;
+    margin-left: 6px;
+    vertical-align: middle;
     font-size: 12px;
     font-weight: 500;
     color: var(--text-sub);
@@ -116,11 +118,22 @@
   .brand-sub {
     margin: 2px 0 0;
     font-size: 12px;
+    line-height: 1.4;
     color: var(--text-sub);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    word-break: keep-all;
   }
+  /* 자매 마켓 바로가기 — 할매창고 · 할매가 차린 밥 (2027-01-01) */
+  .sister-nav { display: flex; gap: 8px; margin-top: 10px; }
+  .sister-nav a {
+    flex: 1 1 0; min-width: 0;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 10px 8px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); font-size: 13px; font-weight: 700; letter-spacing: -0.02em;
+    box-shadow: var(--shadow); white-space: nowrap;
+  }
+  .sister-nav a .ar { font-size: 11px; font-weight: 700; opacity: .5; }
+  .sister-nav a:active { background: var(--surface-muted); }
   .count-pill {
     flex-shrink: 0;
     font-size: 11.5px;
@@ -544,14 +557,19 @@
   <section id="listView" class="list-view">
     <header class="topbar">
       <div class="brand">
-        <img class="avatar" src="avatar.png" alt="이거입어봐">
+        <img class="avatar" src="avatar.png" alt="할매가 골라준 옷">
         <div class="brand-text">
-          <h1 class="brand-title">입어봐 셀렉트 <span class="handle">@igeo_ibeobwa</span></h1>
-          <p class="brand-sub">여자가 골라주는 남자 코디 · 남자가 골라주는 여자 코디</p>
+          <h1 class="brand-title">할매가 골라준 옷 <span class="handle">@igeo_ibeobwa</span></h1>
+          <p class="brand-sub">또 검정 패딩만 입으려고 할매가 안 촌스럽게 한 벌 딱 골라 놨다</p>
         </div>
       </div>
       <span class="count-pill" id="lookCount">0 LOOKS</span>
     </header>
+
+    <nav class="sister-nav" aria-label="다른 할매 마켓 바로가기">
+      <a href="https://halmae-hotdeal.pages.dev/"><span>할매창고</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://zipbab-today-market.pages.dev/"><span>할매가 차린 밥</span><span class="ar" aria-hidden="true">→</span></a>
+    </nav>
 
     <div class="search-bar" id="searchBar">
       <input class="search-input" id="searchInput" type="search" placeholder="아이템·스타일·번호 검색 (예: 패딩, 슬랙스, 13)" aria-label="아이템·스타일·번호 검색" autocomplete="off" enterkeyhint="search">

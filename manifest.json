@@ -1,6 +1,6 @@
 {
-  "name": "입어봐 셀렉트",
-  "short_name": "입어봐 셀렉트",
+  "name": "할매가 골라준 옷",
+  "short_name": "할매가 골라준 옷",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FAF8F5",
