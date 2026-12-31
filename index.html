@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json?v=20270101b">
 <style>
   :root {
     --bg: #FAF8F5;
@@ -122,18 +122,15 @@
     color: var(--text-sub);
     word-break: keep-all;
   }
-  /* 자매 마켓 바로가기 — 할매창고 · 할매가 차린 밥 (2027-01-01) */
-  .sister-nav { display: flex; gap: 8px; margin-top: 10px; }
+  /* 자매 마켓 바로가기 — 검색창 아래 얇은 한 줄 링크 (2027-01-01b) */
+  .sister-nav { display: flex; align-items: center; gap: 7px; margin: 7px 0 0; padding: 0 2px; font-size: 12px; line-height: 1.2; letter-spacing: -.02em; }
   .sister-nav a {
-    flex: 1 1 0; min-width: 0;
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    padding: 10px 8px; border-radius: 12px;
-    background: var(--surface); border: 1px solid var(--border);
-    color: var(--text); font-size: 13px; font-weight: 700; letter-spacing: -0.02em;
-    box-shadow: var(--shadow); white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 0; color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap;
   }
-  .sister-nav a .ar { font-size: 11px; font-weight: 700; opacity: .5; }
-  .sister-nav a:active { background: var(--surface-muted); }
+  .sister-nav a .ar { font-size: 10.5px; font-weight: 700; opacity: .5; }
+  .sister-nav a:active { opacity: .55; }
+  .sister-nav .sep { color: var(--text-sub); opacity: .5; font-size: 11px; }
   .count-pill {
     flex-shrink: 0;
     font-size: 11.5px;
@@ -396,8 +393,10 @@
     box-shadow: var(--shadow);
   }
   .hero-media {
+    position: relative;
     aspect-ratio: 3 / 4;
     background: var(--surface-muted);
+    overflow: hidden;
   }
   .hero-media img {
     width: 100%;
@@ -559,21 +558,22 @@
       <div class="brand">
         <img class="avatar" src="avatar.png" alt="할매가 골라준 옷">
         <div class="brand-text">
-          <h1 class="brand-title">할매가 골라준 옷 <span class="handle">@igeo_ibeobwa</span></h1>
+          <h1 class="brand-title">할매가 골라준 옷 <span class="handle">@halmae_market</span></h1>
           <p class="brand-sub">또 검정 패딩만 입으려고 할매가 안 촌스럽게 한 벌 딱 골라 놨다</p>
         </div>
       </div>
       <span class="count-pill" id="lookCount">0 LOOKS</span>
     </header>
 
-    <nav class="sister-nav" aria-label="다른 할매 마켓 바로가기">
-      <a href="https://halmae-hotdeal.pages.dev/"><span>할매창고</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://zipbab-today-market.pages.dev/"><span>할매가 차린 밥</span><span class="ar" aria-hidden="true">→</span></a>
-    </nav>
-
     <div class="search-bar" id="searchBar">
       <input class="search-input" id="searchInput" type="search" placeholder="아이템·스타일·번호 검색 (예: 패딩, 슬랙스, 13)" aria-label="아이템·스타일·번호 검색" autocomplete="off" enterkeyhint="search">
     </div>
+
+    <nav class="sister-nav" aria-label="다른 할매 마켓 바로가기">
+      <a href="https://halmae-hotdeal.pages.dev/"><span>할매창고</span><span class="ar" aria-hidden="true">→</span></a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://zipbab-today-market.pages.dev/"><span>할매가 차린 밥</span><span class="ar" aria-hidden="true">→</span></a>
+    </nav>
 
     <div class="tabs" id="filterTabs" role="tablist">
       <button class="tab active" data-filter="all">전체</button>
@@ -639,7 +639,7 @@
 
   <footer class="footer">
     이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
-    매일 08:30 · 20:15 업데이트 · @igeo_ibeobwa
+    매일 08:30 · 20:15 업데이트 · @halmae_market
   </footer>
 </div>
 
