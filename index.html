@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
-<link rel="manifest" href="manifest.json?v=20270101d">
+<link rel="manifest" href="manifest.json?v=20270102a">
 <style>
   :root {
     --bg: #FAF8F5;
@@ -309,17 +309,6 @@
   }
   .search-input::placeholder { color: var(--text-sub); }
   .search-input:focus { border-color: var(--accent); }
-  .badge-budget {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    padding: 4px 8px;
-    border-radius: 999px;
-    font-size: 10.5px;
-    font-weight: 700;
-    background: #E6F0E0;
-    color: #3B6136;
-  }
   .badge-rank {
     position: absolute;
     left: 8px;
@@ -332,26 +321,6 @@
     background: var(--accent);
     color: var(--accent-text);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-  }
-  .card-total {
-    margin: 6px 0 0;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-  .hero-total {
-    display: inline-block;
-    margin: 10px 0 0;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: var(--surface-muted);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-  }
-  @media (prefers-color-scheme: dark) {
-    .badge-budget { background: #24352A; color: #A9D3B0; }
   }
 
   /* Detail View (1번 매거진 룩북 상세) */
@@ -475,12 +444,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  .item-price {
-    margin-top: 3px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text-sub);
   }
   .buy-pill {
     flex-shrink: 0;
@@ -623,14 +586,12 @@
         <div class="hero-media">
           <img id="detailImg" src="" alt="">
           <span class="badge" id="detailBadge"></span>
-          <span class="badge-budget" id="detailBudget" hidden>가성비</span>
           <span class="badge-rank" id="detailRank" hidden></span>
           <button class="fav-btn" id="detailFav" aria-label="찜하기">♡</button>
         </div>
         <div class="hero-caption">
           <h2 class="hero-title" id="detailTitle"></h2>
           <p class="hero-desc" id="detailDesc"></p>
-          <p class="hero-total" id="detailTotal"></p>
         </div>
       </div>
 
@@ -1476,7 +1437,7 @@
       badge: '여자가 골라준 남자룩',
       title: '블랙 숏패딩 + 카키 기모 맨투맨 조거룩',
       tagText: '#패딩룩 #꾸안꾸룩 #가성비룩',
-      desc: '\"편하게 입어도 깔끔한 10만 원대 겨울 캐주얼\" — 블랙 숏패딩에 카키 기모 맨투맨·멜란지 조거팬츠·그레이 스니커즈를 맞춘 꾸안꾸룩',
+      desc: '\"편하게 입어도 깔끔한 겨울 캐주얼\" — 블랙 숏패딩에 카키 기모 맨투맨·멜란지 조거팬츠·그레이 스니커즈를 맞춘 꾸안꾸룩',
       img: 'look-49.jpg',
       items: [
         { slot: '아우터', name: '스타일닥터 남자 패딩 겨울 블랙 숏패딩', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=9143622431&itemId=26916988591&vendorItemId=93894128885&subid=ibeobwa', price: 18900 },
@@ -1493,7 +1454,7 @@
       badge: '남자가 골라준 여자룩',
       title: '블랙 숏패딩 + 레드 눈꽃 니트 데님룩',
       tagText: '#크리스마스룩 #레드니트 #꾸안꾸룩',
-      desc: '\"크리스마스에 입기 좋은 레드 포인트\" — 블랙 후드 숏패딩에 레드 눈꽃 니트·와이드 데님·화이트 스니커즈를 맞춘 10만 원대 연말 꾸안꾸룩',
+      desc: '\"크리스마스에 입기 좋은 레드 포인트\" — 블랙 후드 숏패딩에 레드 눈꽃 니트·와이드 데님·화이트 스니커즈를 맞춘 연말 꾸안꾸룩',
       img: 'look-50.jpg',
       items: [
         { slot: '아우터', name: '히트 여성 후드 경량 숏패딩 오리털 90% (블랙)', url: 'https://link.coupang.com/re/AFFSDP?lptag=AF1984505&pageKey=8730111460&itemId=25366068819&vendorItemId=91402368276&subid=ibeobwa', price: 25990 },
@@ -1893,6 +1854,7 @@
   let topRank = {};
   let searchQuery = '';
 
+  /* 가격은 화면에 표시하지 않는다. `가성비 한벌룩` 탭 필터를 위해서만 내부 합계를 계산한다. */
   const TOTAL = {};
   LOOKS.forEach(l => {
     const sum = (l.items || []).reduce((acc, it) => acc + (Number(it.price) || 0), 0);
@@ -1901,9 +1863,6 @@
   const BUDGET_SET = {};
   LOOKS.forEach(l => { if (TOTAL[l.id] && TOTAL[l.id] <= BUDGET_MAX) BUDGET_SET[l.id] = true; });
 
-  function fmtWon(n) {
-    return Number(n).toLocaleString('ko-KR') + '원';
-  }
   function lookNo(look) {
     const n = parseInt(String(look.id).replace(/[^0-9]/g, ''), 10);
     return Number.isFinite(n) ? n : 9999;
@@ -2052,20 +2011,16 @@
       card.className = 'card';
       const liked = isLiked(look.id);
       const rank = topRank[look.id];
-      const total = TOTAL[look.id];
-      const isBudget = !!BUDGET_SET[look.id];
       card.innerHTML = `
         <div class="card-media${look.sheet ? ' media-sheet' : ''}">
           <img src="${look.img}" alt="${look.title}" loading="lazy"${look.sheet ? ` style="transform:translate(${look.sheet === '1,0' || look.sheet === '1,1' ? '-50%' : '0'},${look.sheet === '0,1' || look.sheet === '1,1' ? '-50%' : '0'})"` : ''}>
           <span class="badge ${look.cat}">${look.badge}</span>
-          ${isBudget ? '<span class="badge-budget">가성비</span>' : ''}
           ${rank ? `<span class="badge-rank">TOP ${rank}</span>` : ''}
           <button class="fav-btn ${liked ? 'liked' : ''}" aria-label="찜하기">${liked ? '♥' : '♡'}</button>
         </div>
         <div class="card-meta">
           <h2 class="card-title">${look.title}</h2>
           <p class="card-tag">${look.tagText}</p>
-          ${total ? `<p class="card-total">한 벌 ${fmtWon(total)}</p>` : ''}
         </div>
       `;
       const favBtn = card.querySelector('.fav-btn');
@@ -2100,11 +2055,6 @@
     badge.textContent = look.badge;
     document.getElementById('detailTitle').textContent = look.title;
     document.getElementById('detailDesc').textContent = look.desc;
-    const totalEl = document.getElementById('detailTotal');
-    const total = TOTAL[look.id];
-    totalEl.textContent = total ? '한 벌 ' + fmtWon(total) : '';
-    totalEl.hidden = !total;
-    document.getElementById('detailBudget').hidden = !BUDGET_SET[look.id];
     updateDetailRank(look);
 
     const favBtn = document.getElementById('detailFav');
@@ -2124,7 +2074,6 @@
         <div class="item-info">
           <div class="item-slot">${item.slot}</div>
           <div class="item-name">${item.name}</div>
-          ${item.price ? `<div class="item-price">${item.price.toLocaleString('ko-KR')}원</div>` : ''}
         </div>
         ${linkHtml}
       `;
