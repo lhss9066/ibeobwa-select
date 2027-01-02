@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
-<link rel="manifest" href="manifest.json?v=20270102a">
+<link rel="manifest" href="manifest.json?v=20270102b">
 <style>
   :root {
     --bg: #FAF8F5;
@@ -612,7 +612,8 @@
 </div>
 
 <script>
-  const LOOKS = [
+  /* 원본 70벌 — hidden: true 로 표시한 룩은 아래 LOOKS 필터에서 빠져 목록·검색·TOP·모음집 어디에도 노출되지 않는다 (번호는 그대로 유지) */
+  const LOOKS_ALL = [
     {
       id: 'look_1',
       issue: 'LOOK #01',
@@ -1449,6 +1450,7 @@
     {
       id: 'look_50',
       issue: 'LOOK #50',
+      hidden: true,
       cat: 'her',
       tags: ['her', 'date', 'kkuankku'],
       badge: '남자가 골라준 여자룩',
@@ -1789,6 +1791,7 @@
     {
       id: 'look_70',
       issue: 'LOOK #70',
+      hidden: true,
       cat: 'her',
       tags: ['her', 'date'],
       badge: '남자가 골라준 여자룩',
@@ -1804,6 +1807,8 @@
       ]
     }
   ];
+
+  const LOOKS = LOOKS_ALL.filter(l => !l.hidden);
 
   const listView = document.getElementById('listView');
   const detailView = document.getElementById('detailView');
